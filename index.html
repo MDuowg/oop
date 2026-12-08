@@ -210,3 +210,1448 @@
       border-left: 4px solid #cbd5e1;
       border-radius: 6px;
       padding: 9px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .test-card.pass { border-left-color: var(--success); }
+    .test-card.fail { border-left-color: var(--danger); }
+    .test-title { font-weight: 600; margin-bottom: 4px; }
+    .test-detail { font-family: Consolas, monospace; font-size: 12px; color: #4b5563; white-space: pre-wrap; word-break: break-word; }
+    @media (max-width: 960px) {
+      body { height: auto; overflow: auto; }
+      .workspace { grid-template-columns: 1fr; }
+      .code-wrapper { min-height: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="nav-title">🐍 Luyện tập Python Hướng đối tượng</div>
+      <span class="badge-pill" id="total-score-badge">Điểm: 0 / 190</span>
+      <span class="badge-pill" id="solved-count-badge">Hoàn thành: 0 / 13</span>
+    </div>
+    <div class="nav-right">
+      <button class="nav-btn" onclick="exportProgress()">⬇ Xuất tiến độ</button>
+      <button class="nav-btn" onclick="document.getElementById('import-file').click()">⬆ Nhập tiến độ</button>
+      <input type="file" id="import-file" accept=".json" style="display:none" onchange="importProgress(event)" />
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar" id="sidebar"></aside>
+    <section class="statement-pane" id="statement-pane"></section>
+    <section class="editor-pane">
+      <div class="editor-toolbar">
+        <div class="btn-group">
+          <button class="btn btn-run" id="btn-run" onclick="evaluateCode(false)" disabled>▶ Chạy thử</button>
+          <button class="btn btn-submit" id="btn-submit" onclick="evaluateCode(true)" disabled>🚀 Nộp bài</button>
+          <button class="btn btn-reset" onclick="resetStarter()">Khôi phục code</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span class="save-status" id="save-status">Tự động lưu nháp</span>
+          <span class="py-status" id="py-status">⏳ Đang tải Python...</span>
+        </div>
+      </div>
+      <div class="code-wrapper">
+        <div class="line-numbers" id="line-numbers">1</div>
+        <textarea id="code-editor" spellcheck="false" placeholder="Nhập lời giải Python của bạn tại đây..."></textarea>
+      </div>
+      <div class="results-pane" id="results-pane">
+        <div style="color: var(--muted); font-size: 13px;">
+          Bấm <b>Chạy thử</b> (<code>Ctrl+Enter</code>) để kiểm tra các test công khai, hoặc <b>Nộp bài</b> (<code>Ctrl+Shift+Enter</code>) để chấm toàn bộ test công khai và test ẩn.
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+const PROBLEMS = [
+  {
+    id: "L1_01_fraction", level: 1, points: 10, title: "Phân số",
+    statement_md: `# L1_01 — Phân số
+
+*Level 1 · 10 điểm · Nộp file \`solution.py\`*
+
+**Bối cảnh.** Cô Lan đang làm bảng định lượng cho lớp nấu ăn và phải cộng, trừ, nhân những phân số như 1/2 + 1/6 mà không muốn rút gọn bằng tay từng phép. Bạn viết lớp \`Fraction\` để máy làm việc đó.
+
+## Yêu cầu
+
+- **Bước 1.** Viết \`Fraction(num, den)\`. Phân số được rút gọn ngay khi tạo, bằng hàm \`gcd\` tự viết theo thuật toán Euclid. Mẫu luôn dương: dấu âm được đưa lên tử. Nếu \`den == 0\` thì \`raise ValueError\`. Hai thuộc tính \`num\` và \`den\` là giá trị sau khi chuẩn hóa.
+- **Bước 2.** \`str(f)\` trả về \`"a/b"\`. Nếu mẫu là 1 thì chỉ trả \`"a"\`. Ví dụ \`Fraction(0, 5)\` in ra \`"0"\`.
+- **Bước 3.** Các phép \`+\`, \`-\`, \`*\` trả về một \`Fraction\` mới, đã rút gọn.
+- **Bước 4.** \`==\` so sánh hai phân số bằng nhau, ví dụ \`Fraction(2, 4) == Fraction(1, 2)\` cho \`True\`. \`<\` so sánh nhỏ hơn, để \`sorted()\` dùng được.
+
+## Ví dụ chạy
+
+\`\`\`
+>>> str(Fraction(1, 2) + Fraction(1, 6))
+'2/3'
+>>> str(Fraction(6, 4))
+'3/2'
+>>> str(Fraction(2, 3) * Fraction(3, 4))
+'1/2'
+>>> Fraction(1, 0)
+ValueError
+\`\`\`
+
+**Gợi ý.** Tính tử và mẫu mới trước, rồi chia cả hai cho ước chung lớn nhất. Xử lý dấu trước khi rút gọn. Không được dùng import.`,
+    starter: `def gcd(a, b):
+    """Tính ước chung lớn nhất bằng thuật toán Euclid."""
+    # TODO
+    pass
+
+
+class Fraction:
+    def __init__(self, num, den):
+        """Khởi tạo phân số: rút gọn, đưa dấu lên tử, mẫu 0 thì báo lỗi."""
+        # TODO
+        pass
+
+    def __str__(self):
+        """Trả về 'a/b', hoặc 'a' nếu mẫu là 1."""
+        # TODO
+        pass
+
+    def __add__(self, other):
+        """Cộng hai phân số, trả về phân số mới đã rút gọn."""
+        # TODO
+        pass
+
+    def __sub__(self, other):
+        """Trừ hai phân số, trả về phân số mới đã rút gọn."""
+        # TODO
+        pass
+
+    def __mul__(self, other):
+        """Nhân hai phân số, trả về phân số mới đã rút gọn."""
+        # TODO
+        pass
+
+    def __eq__(self, other):
+        """Hai phân số bằng nhau khi giá trị bằng nhau."""
+        # TODO
+        pass
+
+    def __lt__(self, other):
+        """So sánh nhỏ hơn, để sorted() dùng được."""
+        # TODO
+        pass`,
+    allowed_imports: [],
+    public_tests: [
+      { name: "cộng hai phân số", code: "str(Fraction(1, 2) + Fraction(1, 6))", expected: "'2/3'" },
+      { name: "rút gọn khi tạo", code: "str(Fraction(6, 4))", expected: "'3/2'" },
+      { name: "nhân hai phân số", code: "str(Fraction(2, 3) * Fraction(3, 4))", expected: "'1/2'" },
+      { name: "mẫu bằng 0 báo lỗi", code: "raises(ValueError, lambda: Fraction(1, 0))", expected: "'raised ValueError'" }
+    ],
+    hidden_tests: [
+      { name: "mẫu âm được chuyển lên tử", code: "str(Fraction(1, -2))", sha256: "7d9a8b81a96695cae795463d8831a5abd47ae15c7d9bc78e6b14f9d988e6552e" },
+      { name: "cả tử và mẫu âm", code: "str(Fraction(-2, -4))", sha256: "2bf1a80a0952e10dd00a33bf6e30dfdfb17617560fc61f96f1c0b2c41f7c3c12" },
+      { name: "tử bằng 0", code: "(str(Fraction(0, 5)), str(Fraction(0, -7)))", sha256: "25970441ab14c1cd0455f83595fd8d0ad9a4620b99f7e291565c9a46a8ba5639" },
+      { name: "trừ và rút gọn", code: "str(Fraction(1, 2) - Fraction(1, 3))", sha256: "d8dcb75bbd6680f8ad651467283d22fcef37b36648246c3a5ee2aafbb9d69ef8" },
+      { name: "bằng nhau sau khi rút gọn", code: "(Fraction(2, 4) == Fraction(1, 2), Fraction(1, 3) == Fraction(1, 2))", sha256: "218e0e0a2cfab87c920b624448dbc23bb7a3d3554c3935e9cd3e3688cc5b12ec" },
+      { name: "so sánh nhỏ hơn", code: "(Fraction(1, 3) < Fraction(1, 2), Fraction(1, 2) < Fraction(1, 3))", sha256: "218e0e0a2cfab87c920b624448dbc23bb7a3d3554c3935e9cd3e3688cc5b12ec" },
+      { name: "sắp xếp danh sách phân số", code: "[str(f) for f in sorted([Fraction(1, 2), Fraction(-1, 3), Fraction(2, 5), Fraction(3, 1)])]", sha256: "3cd9ee44f02eda6ec4d53bddb1232c5e3d87fc41425309b3bc8ff94f61ff209b" },
+      { name: "tổng bằng 0", code: "str(Fraction(-3, 4) + Fraction(3, 4))", sha256: "8850192657c6daa9fd0c7b28d1197482d8699932fdb4d30f8d05b8478dd50d52" },
+      { name: "tử và mẫu đều bằng 0 báo lỗi", code: "raises(ValueError, lambda: Fraction(0, 0))", sha256: "50ef8d519955b318edcfec8d45bf7b3ac6cd519a49575ab1d16ac9d45eee3d32" },
+      { name: "nhân hai số âm", code: "str(Fraction(-2, 3) * Fraction(-3, 4))", sha256: "2bf1a80a0952e10dd00a33bf6e30dfdfb17617560fc61f96f1c0b2c41f7c3c12" }
+    ]
+  },
+  {
+    id: "L1_02_time", level: 1, points: 10, title: "Đồng hồ",
+    statement_md: `# L1_02 — Đồng hồ
+
+*Level 1 · 10 điểm · Nộp file \`solution.py\`*
+
+**Bối cảnh.** Đồng hồ báo thức của nhà bếp chạy theo kiểu 24 giờ và hay bị lệch khi cộng thêm thời gian nấu. Bạn viết lớp \`Time\` để lo chuyện quay vòng qua nửa đêm.
+
+## Yêu cầu
+
+- **Bước 1.** Viết \`Time(h, m, s)\` với \`0 <= h < 24\`, \`0 <= m < 60\`, \`0 <= s < 60\`. Sai miền giá trị thì \`raise ValueError\`.
+- **Bước 2.** \`str(t)\` trả về dạng \`"HH:MM:SS"\`, luôn đủ 2 chữ số, ví dụ \`"07:05:09"\`.
+- **Bước 3.** \`to_seconds()\` trả về số giây tính từ 00:00:00.
+- **Bước 4.** \`add_seconds(n)\` trả về một \`Time\` mới cộng thêm \`n\` giây (quay vòng trong một ngày).
+- **Bước 5.** \`t + n\` giống \`add_seconds(n)\`. \`t1 - t2\` trả về số giây chênh lệch (có thể âm).
+- **Bước 6.** \`==\` và \`<\` so sánh hai thời điểm.
+
+## Ví dụ chạy
+
+\`\`\`
+>>> str(Time(10, 0, 0).add_seconds(3600))
+'11:00:00'
+>>> Time(1, 1, 1).to_seconds()
+3661
+>>> Time(24, 0, 0)
+ValueError
+\`\`\`
+
+Không được dùng import.`,
+    starter: `class Time:
+    def __init__(self, h, m, s):
+        """Lưu giờ, phút, giây; sai miền giá trị thì báo lỗi."""
+        # TODO
+        pass
+
+    def __str__(self):
+        """Trả về 'HH:MM:SS' với đủ 2 chữ số."""
+        # TODO
+        pass
+
+    def to_seconds(self):
+        """Số giây tính từ 00:00:00."""
+        # TODO
+        pass
+
+    def add_seconds(self, n):
+        """Trả về Time mới sau khi cộng n giây, quay vòng qua nửa đêm."""
+        # TODO
+        pass
+
+    def __add__(self, n):
+        """Cộng n giây, giống add_seconds."""
+        # TODO
+        pass
+
+    def __sub__(self, other):
+        """Số giây chênh lệch self - other (có thể âm)."""
+        # TODO
+        pass
+
+    def __eq__(self, other):
+        """Hai thời điểm bằng nhau khi cùng số giây."""
+        # TODO
+        pass
+
+    def __lt__(self, other):
+        """So sánh nhỏ hơn theo thời điểm."""
+        # TODO
+        pass`,
+    allowed_imports: [],
+    public_tests: [
+      { name: "in giờ có số 0 đầu", code: "str(Time(7, 5, 9))", expected: "'07:05:09'" },
+      { name: "cộng giây thường", code: "str(Time(10, 0, 0).add_seconds(3600))", expected: "'11:00:00'" },
+      { name: "đổi sang số giây", code: "Time(1, 1, 1).to_seconds()", expected: "3661" },
+      { name: "giờ 24 báo lỗi", code: "raises(ValueError, lambda: Time(24, 0, 0))", expected: "'raised ValueError'" }
+    ],
+    hidden_tests: [
+      { name: "23:59:59 cộng 1 quay về 00:00:00", code: "str(Time(23, 59, 59) + 1)", sha256: "b41e86e73d935ef905a1bb5ece77904b9b3e62d3a92ae071f4254f4d935c2a38" },
+      { name: "cộng số âm", code: "str(Time(0, 0, 0) + (-1))", sha256: "7f31b6230785e628d47578080ff59f7a3bf5903a8c9b3026b0064fe4c7a75ec9" },
+      { name: "cộng 3 ngày và 5 giây", code: "str(Time(12, 30, 0).add_seconds(3 * 86400 + 5))", sha256: "ccb8454286b669fc6e5bc73d8ae0a54b79d23673ddd24e6b4db271e5b349cf8e" },
+      { name: "cộng số giây rất lớn", code: "str(Time(0, 0, 0).add_seconds(86400 * 1000 + 61))", sha256: "c8b82456ce73ae6c9af1e1e021f828794298eedbe981960c59634a1dd38b5b25" },
+      { name: "phút 60 báo lỗi", code: "raises(ValueError, lambda: Time(1, 60, 0))", sha256: "ab709a7b3230ddfe0b85ff4d708b0e8b847052a3946e9dee39d8d7b8e63f8bfc" },
+      { name: "giây 60 báo lỗi", code: "raises(ValueError, lambda: Time(1, 0, 60))", sha256: "ab709a7b3230ddfe0b85ff4d708b0e8b847052a3946e9dee39d8d7b8e63f8bfc" },
+      { name: "giờ âm báo lỗi", code: "raises(ValueError, lambda: Time(-1, 0, 0))", sha256: "ab709a7b3230ddfe0b85ff4d708b0e8b847052a3946e9dee39d8d7b8e63f8bfc" },
+      { name: "hiệu hai thời điểm âm", code: "Time(1, 0, 0) - Time(2, 0, 0)", sha256: "4ad6f417d858a8c6768828391495b09326b0b46b149d4097844df64ca78ad6a1" },
+      { name: "hiệu hai thời điểm dương", code: "Time(2, 30, 0) - Time(1, 0, 15)", sha256: "15276303cef49157a0c5b2d27c5cb315b13d5c4e15e44e32cb5ca24c2f2074ea" },
+      { name: "so sánh và bằng nhau", code: "(Time(8, 0, 0) < Time(9, 0, 0), Time(8, 0, 0) == Time(8, 0, 0))", sha256: "86c4ed40d14af9bb91294d27ba59c919d96c3b37ea60eb1c8aae313359d081b9" }
+    ]
+  },
+  {
+    id: "L1_03_polynomial", level: 1, points: 10, title: "Đa thức",
+    statement_md: `# L1_03 — Đa thức
+
+*Level 1 · 10 điểm · Nộp file \`solution.py\`*
+
+## Yêu cầu
+
+- **Bước 1.** \`Polynomial(coeffs)\` nhận danh sách hệ số với bậc thấp đứng trước: \`[1, -1, 1]\` là \`x^2 - x + 1\`. Các số 0 thừa ở cuối bị bỏ đi. Danh sách rỗng hoặc toàn số 0 là đa thức 0.
+- **Bước 2.** \`degree()\` trả về bậc. Đa thức 0 quy ước có bậc 0.
+- **Bước 3.** \`evaluate(x)\` tính giá trị đa thức bằng sơ đồ Horner.
+- **Bước 4.** \`+\` và \`*\` trả về đa thức mới. \`==\` so sánh hệ số sau khi đã chuẩn hóa.
+- **Bước 5.** \`str(p)\` in đa thức: bậc cao viết trước, bỏ hệ số 0, hệ số 1 hoặc -1 không viết số (trừ hạng tử tự do), bậc 1 viết là \`x\`, dấu giữa là \`" + "\` hoặc \`" - "\`, hạng tử đầu âm viết \`-\` dính liền, đa thức 0 in \`"0"\`.
+
+Không được dùng import.`,
+    starter: `class Polynomial:
+    def __init__(self, coeffs):
+        """Lưu hệ số (bậc thấp đứng trước), bỏ các số 0 thừa ở cuối."""
+        # TODO
+        pass
+
+    def degree(self):
+        """Bậc của đa thức; đa thức 0 trả về 0."""
+        # TODO
+        pass
+
+    def evaluate(self, x):
+        """Tính giá trị đa thức tại x bằng sơ đồ Horner."""
+        # TODO
+        pass
+
+    def __add__(self, other):
+        """Cộng hai đa thức, trả về đa thức mới."""
+        # TODO
+        pass
+
+    def __mul__(self, other):
+        """Nhân hai đa thức, trả về đa thức mới."""
+        # TODO
+        pass
+
+    def __eq__(self, other):
+        """Hai đa thức bằng nhau khi hệ số đã chuẩn hóa giống nhau."""
+        # TODO
+        pass
+
+    def __str__(self):
+        """Chuỗi dạng 'x^2 - x + 1', '3x^3 + 2', '-x', '5', '0'."""
+        # TODO
+        pass`,
+    allowed_imports: [],
+    public_tests: [
+      { name: "in đa thức bậc 2", code: "str(Polynomial([1, -1, 1]))", expected: "'x^2 - x + 1'" },
+      { name: "in đa thức bậc 3 có hạng tử tự do", code: "str(Polynomial([2, 0, 0, 3]))", expected: "'3x^3 + 2'" },
+      { name: "tính giá trị tại 2", code: "Polynomial([1, 2, 3]).evaluate(2)", expected: "17" },
+      { name: "nhân hai đa thức", code: "str(Polynomial([-1, 1]) * Polynomial([1, 1]))", expected: "'x^2 - 1'" }
+    ],
+    hidden_tests: [
+      { name: "cộng triệt tiêu bậc cao nhất", code: "(str(Polynomial([1, 2]) + Polynomial([0, -2])), (Polynomial([1, 2]) + Polynomial([0, -2])).degree())", sha256: "03413549508a5c94cfacb9a403a489b2ae460c6777c69666e2d73b5660ee4fa1" },
+      { name: "đa thức 0 viết nhiều cách", code: "(str(Polynomial([])), str(Polynomial([0, 0])), Polynomial([0, 0]).degree())", sha256: "7f74de0c92424c8d861493f8035aa1cb8b98f238032f79cc4814c1285dce3a8e" },
+      { name: "hệ số âm 1 ở bậc giữa", code: "str(Polynomial([0, -1, 1]))", sha256: "ead777376fab0910fec167574cebe1ac7255bf737bbc64c9bf0027caf916abcd" },
+      { name: "hạng tử đầu âm", code: "str(Polynomial([-3, 0, -2]))", sha256: "4fb73866558c7174b0b234c53f5e227360daf463b851ed144553b677dbf4e163" },
+      { name: "x và -x", code: "(str(Polynomial([0, 1])), str(Polynomial([0, -1])))", sha256: "a9dbd1ee7615e1359675d142e03a6922a56b3f93ac0f21cbc7357ff67b69c82a" },
+      { name: "nhân với đa thức 0", code: "str(Polynomial([1, 2]) * Polynomial([]))", sha256: "931d5c77dc3e62ca06e526cd996ba6c7c05d514c8eb4f6fe6d16ba67b0b5dcf0" },
+      { name: "bình phương có hệ số 2", code: "str(Polynomial([1, 1]) * Polynomial([1, 1]))", sha256: "5dffafcad53e206bf4bbbf8cbecce07451f30ff57e0ac2732e706085b00167fe" },
+      { name: "giá trị tại số âm", code: "Polynomial([1, -1, 1]).evaluate(-2)", sha256: "178eae925f3f87adf806f411364271092b4b1cadbd20d9db800b7803874be230" },
+      { name: "giá trị của đa thức 0", code: "Polynomial([]).evaluate(5)", sha256: "c7ebabc51120b0501ad917d511c47dc6729a588d477e55f0999a4254631ddd7e" },
+      { name: "bằng nhau sau chuẩn hóa", code: "(Polynomial([1, 0, 0]) == Polynomial([1]), Polynomial([1]) == Polynomial([1, 1]))", sha256: "5d1a4168038913b8c8f436df61acc7b0077a9201be58f92ad42bfaa2f0f11c7e" }
+    ]
+  },
+  {
+    id: "L1_04_playlist", level: 1, points: 10, title: "Danh sách phát",
+    statement_md: `# L1_04 — Danh sách phát
+
+*Level 1 · 10 điểm · Nộp file \`solution.py\`*
+
+## Yêu cầu
+
+- **Bước 1.** \`Song(title, artist, seconds)\`. \`str(song)\` trả về dạng \`"title - artist (m:ss)"\`, giây luôn có 2 chữ số.
+- **Bước 2.** \`Playlist(name)\` là danh sách rỗng. \`add(song)\` thêm bài vào cuối và trả về \`True\`. Trùng cả \`title\` lẫn \`artist\` thì không thêm và trả về \`False\`.
+- **Bước 3.** \`remove(title)\` xóa bài đầu tiên có \`title\` đó và trả về \`True\` (không thấy trả \`False\`). \`len(playlist)\` cho số bài.
+- **Bước 4.** \`total_duration()\` trả về tổng thời lượng dạng \`"m:ss"\`, từ 1 giờ trở lên dạng \`"h:mm:ss"\`.
+- **Bước 5.** \`longest()\` trả về bài dài nhất (bằng nhau lấy bài thêm trước, rỗng trả \`None\`).
+- **Bước 6.** \`songs_by(artist)\` trả về danh sách \`title\` của nghệ sĩ đó theo thứ tự thêm. \`move_up(title)\` đổi chỗ bài đó với bài ngay trước nó (đã ở đầu thì không làm gì).
+
+Không được dùng import.`,
+    starter: `class Song:
+    def __init__(self, title, artist, seconds):
+        """Lưu tên bài, nghệ sĩ và số giây."""
+        # TODO
+        pass
+
+    def __str__(self):
+        """Trả về 'title - artist (m:ss)'."""
+        # TODO
+        pass
+
+
+class Playlist:
+    def __init__(self, name):
+        """Tạo playlist rỗng với tên cho trước."""
+        # TODO
+        pass
+
+    def add(self, song):
+        """Thêm bài vào cuối; trùng cả title và artist thì không thêm."""
+        # TODO
+        pass
+
+    def remove(self, title):
+        """Xóa bài đầu tiên có title này, trả về True/False."""
+        # TODO
+        pass
+
+    def __len__(self):
+        """Số bài trong playlist."""
+        # TODO
+        pass
+
+    def total_duration(self):
+        """Tổng thời lượng: 'm:ss', hoặc 'h:mm:ss' nếu từ 1 giờ trở lên."""
+        # TODO
+        pass
+
+    def longest(self):
+        """Bài dài nhất; bằng nhau thì bài thêm trước; rỗng thì None."""
+        # TODO
+        pass
+
+    def songs_by(self, artist):
+        """Danh sách title của nghệ sĩ đó, theo thứ tự thêm."""
+        # TODO
+        pass
+
+    def move_up(self, title):
+        """Đổi chỗ bài này với bài ngay trước; đã ở đầu thì không làm gì."""
+        # TODO
+        pass`,
+    allowed_imports: [],
+    public_tests: [
+      { name: "in bài hát", code: "str(Song('Hà Nội', 'Vũ', 185))", expected: "'Hà Nội - Vũ (3:05)'" },
+      { name: "tổng thời lượng dưới 1 giờ", code: "[(p := Playlist('chill')).add(Song('A', 'X', 200)), p.add(Song('B', 'Y', 100)), p.total_duration()]", expected: "[True, True, '5:00']" },
+      { name: "thêm bài trùng bị từ chối", code: "[(p := Playlist('chill')).add(Song('A', 'X', 200)), p.add(Song('A', 'X', 300)), len(p)]", expected: "[True, False, 1]" },
+      { name: "playlist rỗng không có bài dài nhất", code: "Playlist('trống').longest() is None", expected: "True" }
+    ],
+    hidden_tests: [
+      { name: "cùng tên bài khác nghệ sĩ vẫn được thêm", code: "[(p := Playlist('chill')).add(Song('A', 'X', 200)), p.add(Song('A', 'Y', 200)), len(p)]", sha256: "68a8ba9d68d49fa297e9c9800273c1050e43da933bb90c179964123724068ae7" },
+      { name: "giây nhỏ hơn 10 có số 0", code: "[(p := Playlist('c')).add(Song('A', 'X', 65)), p.total_duration()]", sha256: "93d65f01967bf1e36798c3b164e31c5e4bb31b639c881c3c52581c080c2af203" },
+      { name: "đúng 3600 giây thành 1:00:00", code: "[(p := Playlist('c')).add(Song('A', 'X', 3600)), p.total_duration()]", sha256: "124b94884a5bf24c0a867500c21997d33e72bf5d46e7b8e4ed2d223d09bb1116" },
+      { name: "tổng hơn 2 giờ", code: "[(p := Playlist('c')).add(Song('A', 'X', 3600)), p.add(Song('B', 'Y', 3725)), p.total_duration()]", sha256: "7ec49320003171457b15afe9ad11bb0bf77c6c50dde36852b52d4fd36390768c" },
+      { name: "bài dài nhất bằng nhau lấy bài thêm trước", code: "[(p := Playlist('c')).add(Song('A', 'X', 200)), p.add(Song('B', 'Y', 200)), p.longest().title]", sha256: "c77470c040fde5f0ccfcfda84c81d39e37246b804f94191cb33954e309705cba" },
+      { name: "xóa bài đầu tiên có tên đó", code: "[(p := Playlist('c')).add(Song('A', 'X', 1)), p.add(Song('A', 'Y', 2)), p.remove('A'), p.songs_by('X'), p.songs_by('Y')]", sha256: "51cd818c34aca6eb423becee9d92217a3ff5a05d32f348e0781cb801fd539d26" },
+      { name: "xóa bài không có", code: "[(p := Playlist('c')).add(Song('B', 'Y', 2)), p.remove('Z'), len(p)]", sha256: "2103e0370e00d703cb09a3dd9cdcb76f7b6ae197df9eb8e8f4ca3f25bbe64ba2" },
+      { name: "theo thứ tự thêm khi lọc nghệ sĩ", code: "[(p := Playlist('c')).add(Song('B', 'X', 1)), p.add(Song('A', 'X', 2)), p.add(Song('C', 'Y', 3)), p.songs_by('X')]", sha256: "0772a4f4f9a4a2293b0b9151c1996f1eff7ab5774fce024f3f68bfb01b477526" },
+      { name: "đổi chỗ với bài ngay trước", code: "[(p := Playlist('c')).add(Song('A', 'X', 1)), p.add(Song('B', 'X', 1)), p.add(Song('C', 'X', 1)), p.move_up('C') or p.songs_by('X')]", sha256: "b2ee57f37820be1b11dad958fa17f5f16a6162b06ef11f3eeaae312c6bc79b0e" },
+      { name: "bài đầu tiên không đổi chỗ", code: "[(p := Playlist('c')).add(Song('A', 'X', 1)), p.add(Song('B', 'X', 1)), p.add(Song('C', 'X', 1)), p.move_up('A') or p.songs_by('X')]", sha256: "93ca96b37a00ac7ae8f29f617a6763f57930b44572f7cfcfd912470aa3d698d0" }
+    ]
+  },
+  {
+    id: "L1_05_pet", level: 1, points: 10, title: "Thú ảo",
+    statement_md: `# L1_05 — Thú ảo
+
+*Level 1 · 10 điểm · Nộp file \`solution.py\`*
+
+## Yêu cầu
+
+- **Bước 1.** \`Pet(name)\` có \`hunger\`, \`happiness\`, \`energy\` đều bằng 50.
+- **Bước 2.** Mọi chỉ số luôn kẹp trong \`[0, 100]\` bằng hàm \`clamp(x)\`.
+- **Bước 3.** \`feed()\`: \`hunger\` -30, \`energy\` +5. \`play()\`: nếu \`energy < 20\` trả \`False\` và không đổi gì; ngược lại \`happiness\` +20, \`energy\` -15, \`hunger\` +10, trả \`True\`. \`sleep()\`: \`energy\` +40, \`hunger\` +10. \`tick()\`: \`hunger\` +5, \`happiness\` -5, \`energy\` -5.
+- **Bước 4.** \`status()\`: \`"ốm"\` nếu \`hunger >= 80\` hoặc \`energy <= 10\`; ngược lại \`"buồn"\` nếu \`happiness < 30\`; còn lại \`"ổn"\`.
+- **Bước 5.** \`str(pet)\` trả về \`"Miu | đói 50 | vui 50 | sức 50 | ổn"\`.
+
+Không được dùng import.`,
+    starter: `def clamp(x):
+    """Kẹp x vào khoảng [0, 100]."""
+    # TODO
+    pass
+
+
+class Pet:
+    def __init__(self, name):
+        """Tạo thú ảo với hunger, happiness, energy đều bằng 50."""
+        # TODO
+        pass
+
+    def feed(self):
+        """Cho ăn: hunger -30, energy +5."""
+        # TODO
+        pass
+
+    def play(self):
+        """Chơi: nếu energy < 20 thì trả về False, không đổi gì; ngược lại trả về True."""
+        # TODO
+        pass
+
+    def sleep(self):
+        """Ngủ: energy +40, hunger +10."""
+        # TODO
+        pass
+
+    def tick(self):
+        """Một giờ trôi qua: hunger +5, happiness -5, energy -5."""
+        # TODO
+        pass
+
+    def status(self):
+        """Trả về 'ốm', 'buồn' hoặc 'ổn' theo thứ tự ưu tiên trong đề."""
+        # TODO
+        pass
+
+    def __str__(self):
+        """Trả về 'Tên | đói ... | vui ... | sức ... | trạng thái'."""
+        # TODO
+        pass`,
+    allowed_imports: [],
+    public_tests: [
+      { name: "trạng thái ban đầu", code: "str(Pet('Miu'))", expected: "'Miu | đói 50 | vui 50 | sức 50 | ổn'" },
+      { name: "cho ăn", code: "(p := Pet('Miu')).feed() or str(p)", expected: "'Miu | đói 20 | vui 50 | sức 55 | ổn'" },
+      { name: "chơi thành công", code: "[(p := Pet('Miu')).play(), str(p)]", expected: "[True, 'Miu | đói 60 | vui 70 | sức 35 | ổn']" },
+      { name: "ngủ", code: "(p := Pet('Miu')).sleep() or str(p)", expected: "'Miu | đói 60 | vui 50 | sức 90 | ổn'" }
+    ],
+    hidden_tests: [
+      { name: "cho ăn nhiều lần bị kẹp ở 0", code: "(p := Pet('Miu')).feed() or p.feed() or p.feed() or str(p)", sha256: "fe2be78e24bd0ae29e6cfb1f6dd92071d5b72b30b48236f704f562d0614b82b0" },
+      { name: "ngủ nhiều lần bị kẹp ở 100", code: "(p := Pet('Miu')).sleep() or p.sleep() or str(p)", sha256: "92f7233149037f1d619aaf5fd1f8072ec1b9d946ef913bfa9468abf5fdd58ed5" },
+      { name: "vui bị kẹp ở 100", code: "[(p := Pet('Miu')).play(), p.play(), p.play(), p.happiness]", sha256: "1fa449d402516f535d175bf230f20c2537f7176071926ae44ef1a077c79d34ce" },
+      { name: "chơi bị từ chối không đổi gì", code: "[(p := Pet('Miu')).play(), p.play(), p.play(), p.play(), str(p)]", sha256: "8d1eec81a817c29476f2767558603b326aa7f79570843dab877f0e87c19b90e4" },
+      { name: "ốm ưu tiên hơn buồn", code: "(p := Pet('Miu')).tick() or p.tick() or p.tick() or p.tick() or p.tick() or p.tick() or p.status()", sha256: "cdd3968ec785cce242c8f8ff4e22f8119acfafd82c0cbc05d7d6cc4912762ac0" },
+      { name: "buồn khi vui dưới 30", code: "(p := Pet('Miu')).tick() or p.tick() or p.tick() or p.tick() or p.tick() or p.status()", sha256: "fffe8effbc519170f0283b613f513c6d592a6d770b7fdb5d2d21ea90b094743a" },
+      { name: "trạng thái mặc định ổn", code: "Pet('Miu').status()", sha256: "c6e04eba637f82bddcbb186cae2a6364cd1d3fade2e4e133712313733be606cd" },
+      { name: "ốm vì sức yếu dù đói chưa tới 80", code: "[(p := Pet('Miu')).play(), p.play(), p.feed() or p.play(), p.status()]", sha256: "7b08286884ded9cbfd4db61b7de48068d719a1015ae5b59b3ea5fb4b4c67f8e8" },
+      { name: "chuỗi nhiều thao tác", code: "(p := Pet('Miu')).feed() or p.sleep() or p.tick() or p.feed() or p.tick() or str(p)", sha256: "a94812938288a491252c79d4ba1a228a69a5c47684742cff031612d4bb3c33c2" }
+    ]
+  },
+  {
+    id: "L2_06_shape", level: 2, points: 15, title: "Hình học",
+    statement_md: `# L2_06 — Hình học
+
+*Level 2 · 15 điểm · Nộp file \`solution.py\`*
+
+## Yêu cầu
+
+- **Bước 1.** Đặt hằng số \`PI = 3.14159\` ở đầu file.
+- **Bước 2.** \`Shape\` là lớp trừu tượng (\`ABC\`) với \`area()\` và \`perimeter()\`. Cài sẵn \`__lt__\` theo diện tích và \`__str__\` dạng \`"Circle(area=3.14, perimeter=6.28)"\` (dùng \`round(val, 2)\`).
+- **Bước 3.** \`Circle(r)\`, \`Rectangle(w, h)\`: kích thước \`<= 0\` thì \`raise ValueError\`.
+- **Bước 4.** \`Triangle(a, b, c)\`: vi phạm bất đẳng thức tam giác thì \`raise ValueError\`. Diện tích tính bằng công thức Heron (\`** 0.5\`).
+- **Bước 5.** Hàm ngoài lớp \`total_area(shapes)\` trả về tổng diện tích làm tròn 2 chữ số (rỗng trả \`0\`).
+
+Chỉ được dùng \`from abc import ABC, abstractmethod\`.`,
+    starter: `from abc import ABC, abstractmethod
+
+PI = 3.14159
+
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        """Diện tích hình."""
+        pass
+
+    @abstractmethod
+    def perimeter(self):
+        """Chu vi hình."""
+        pass
+
+    def __lt__(self, other):
+        """So sánh theo diện tích, để sorted() dùng được."""
+        # TODO
+        pass
+
+    def __str__(self):
+        """Trả về 'Tên(area=..., perimeter=...)' với số làm tròn 2 chữ số."""
+        # TODO
+        pass
+
+
+class Circle(Shape):
+    def __init__(self, r):
+        # TODO
+        pass
+
+    def area(self):
+        # TODO
+        pass
+
+    def perimeter(self):
+        # TODO
+        pass
+
+
+class Rectangle(Shape):
+    def __init__(self, w, h):
+        # TODO
+        pass
+
+    def area(self):
+        # TODO
+        pass
+
+    def perimeter(self):
+        # TODO
+        pass
+
+
+class Triangle(Shape):
+    def __init__(self, a, b, c):
+        # TODO
+        pass
+
+    def area(self):
+        # TODO
+        pass
+
+    def perimeter(self):
+        # TODO
+        pass
+
+
+def total_area(shapes):
+    """Tổng diện tích của danh sách hình, làm tròn 2 chữ số."""
+    # TODO
+    pass`,
+    allowed_imports: ["abc"],
+    public_tests: [
+      { name: "in hình tròn", code: "str(Circle(1))", expected: "'Circle(area=3.14, perimeter=6.28)'" },
+      { name: "in hình chữ nhật", code: "str(Rectangle(2, 3))", expected: "'Rectangle(area=6, perimeter=10)'" },
+      { name: "tổng diện tích", code: "total_area([Circle(1), Rectangle(2, 3)])", expected: "9.14" },
+      { name: "bán kính 0 báo lỗi", code: "raises(ValueError, lambda: Circle(0))", expected: "'raised ValueError'" }
+    ],
+    hidden_tests: [
+      { name: "tam giác suy biến báo lỗi", code: "raises(ValueError, lambda: Triangle(1, 2, 3))", sha256: "2086e35baee7143bbc62a8db20f08e7e1c4c3846c8931ebfabaf1e5c485c994f" },
+      { name: "lớp trừu tượng không tạo được", code: "raises(TypeError, lambda: Shape())", sha256: "fad480d5b2b8a3ed336469e9beb0f1c302f598a50b9ce1870db2b7ff5e3fcadb" },
+      { name: "sắp xếp danh sách trộn ba loại hình", code: "[str(s) for s in sorted([Rectangle(2, 3), Circle(1), Triangle(3, 4, 6)])]", sha256: "65eb311aeef662732c5f5b9873ccdbb5712792e5f242907a9973850e6079efd1" },
+      { name: "tổng diện tích danh sách rỗng", code: "total_area([])", sha256: "b4288880098dc0e93689c5bf92e543ba8b800f775991402079cf242834ce9b98" },
+      { name: "hình chữ nhật có số nguyên", code: "str(Rectangle(2, 3))", sha256: "bfea27995fbb5373fd3fee08a666a9a546586d3717fe35e15549103e05a25153" },
+      { name: "tam giác 3-4-5 theo Heron", code: "(round(Triangle(3, 4, 5).area(), 2), str(Triangle(3, 4, 5)))", sha256: "650148130a984233f6cfa408252a049da1a092abff4c28acc064e511a0ef00f8" },
+      { name: "diện tích hình tròn bán kính 2", code: "round(Circle(2).area(), 2)", sha256: "0d4b79225feb612085bc721388a25cf83e282908ca8f1abbd4fff5ec737ff6c8" },
+      { name: "kích thước hình chữ nhật bằng 0 báo lỗi", code: "raises(ValueError, lambda: Rectangle(0, 3))", sha256: "2086e35baee7143bbc62a8db20f08e7e1c4c3846c8931ebfabaf1e5c485c994f" },
+      { name: "so sánh theo diện tích", code: "(Circle(1) < Rectangle(2, 3), Rectangle(2, 3) < Circle(1))", sha256: "913a379596f4d7c073f04d67dddc37a6ef7a822f8c669a7a00442f2bc464a3f0" },
+      { name: "tổng diện tích số nguyên", code: "total_area([Rectangle(1, 1), Rectangle(2, 2)])", sha256: "3303292c76595f89311c812cfc72695311ca081bbae109c3a809d7613189ce19" }
+    ]
+  },
+  {
+    id: "L2_07_zoo", level: 2, points: 15, title: "Vườn thú",
+    statement_md: `# L2_07 — Vườn thú
+
+*Level 2 · 15 điểm · Nộp file \`solution.py\`*
+
+## Yêu cầu
+
+- **Bước 1.** \`Animal(name)\` lưu tên, tăng \`Animal.count\` thêm 1 (dùng chung mọi loài). \`speak()\` trả về \`"..."\`.
+- **Bước 2.** \`Dog\` (4 chân, \`"Gâu"\`), \`Cat\` (4 chân, \`"Meo"\`), \`Duck\` (2 chân, \`"Quạc"\`).
+- **Bước 3.** \`str(animal)\` trả về \`"Dog Lu: Gâu"\`.
+- **Bước 4.** \`Zoo\`: \`add(animal)\` (trùng tên trả \`False\`, thành công trả \`True\`), \`total_legs()\`, \`count_by_species()\`, \`chorus()\`.
+
+Không được dùng import.`,
+    starter: `class Animal:
+    count = 0
+    legs = 0
+
+    def __init__(self, name):
+        # TODO
+        pass
+
+    def speak(self):
+        # TODO
+        pass
+
+    def __str__(self):
+        # TODO
+        pass
+
+
+class Dog(Animal):
+    legs = 0  # TODO
+
+    def speak(self):
+        # TODO
+        pass
+
+
+class Cat(Animal):
+    legs = 0  # TODO
+
+    def speak(self):
+        # TODO
+        pass
+
+
+class Duck(Animal):
+    legs = 0  # TODO
+
+    def speak(self):
+        # TODO
+        pass
+
+
+class Zoo:
+    def __init__(self):
+        # TODO
+        pass
+
+    def add(self, animal):
+        # TODO
+        pass
+
+    def total_legs(self):
+        # TODO
+        pass
+
+    def count_by_species(self):
+        # TODO
+        pass
+
+    def chorus(self):
+        # TODO
+        pass`,
+    allowed_imports: [],
+    public_tests: [
+      { name: "in chó", code: "str(Dog('Lu'))", expected: "'Dog Lu: Gâu'" },
+      { name: "đếm con vật đã tạo", code: "(lambda: (setattr(Animal, 'count', 0), Dog('Lu'), Cat('Mi'), Animal.count)[3])()", expected: "2" },
+      { name: "tổng số chân", code: "(lambda z: (z.add(Dog('Lu')), z.add(Duck('Donald')), z.total_legs())[2])(Zoo())", expected: "6" },
+      { name: "tiếng kêu cả đàn", code: "(lambda z: (z.add(Dog('Lu')), z.add(Cat('Mi')), z.add(Duck('Donald')), z.chorus())[3])(Zoo())", expected: "'Gâu Meo Quạc'" }
+    ],
+    hidden_tests: [
+      { name: "đếm tăng cả khi tạo lớp con khác", code: "(lambda: (setattr(Animal, 'count', 0), Dog('A'), Cat('B'), Animal('C'), Animal.count)[4])()", sha256: "d7f337ab099e8369e2ba939e0f2c5e4dcd491f5d8c3787f5f0fc33c63d70f2ae" },
+      { name: "lớp con không có biến đếm riêng", code: "(lambda: (setattr(Animal, 'count', 0), Dog('A'), (Dog.count, Animal.count))[2])()", sha256: "5195b38f21ff069acd9e6b5e1be91d7f1263311080729b8c71c6ab415afe983f" },
+      { name: "tiếng kêu mặc định của lớp cha", code: "Animal('X').speak()", sha256: "cc22f295c24598b2970616e3719e92efac7c4d5625deaeb94bdefdcfa51be04a" },
+      { name: "mèo và vịt", code: "(str(Cat('Mi')), Duck('Q').legs, Cat('Mi').legs)", sha256: "61a3054c483e8bb438add52306e1692a46cfbb5bc9f7ce75234403f7e5307964" },
+      { name: "in mèo", code: "str(Cat('Mi'))", sha256: "e9d554d136b51f0ea9f8718c5b9b38ad63f7968374b07673ae39ddec8cc0b007" },
+      { name: "trùng tên không thêm", code: "(lambda z: (z.add(Dog('Lu')), z.add(Cat('Lu')), z.total_legs()))(Zoo())", sha256: "5fe1e42f587140e0a1c2c3c55f71484eb5f227df2dedaa7dfd6b52ea9e288e75" },
+      { name: "đếm theo loài", code: "sorted((lambda z: (z.add(Dog('Lu')), z.add(Dog('Bo')), z.add(Duck('Q')), z.count_by_species())[3])(Zoo()).items())", sha256: "e4893861de7eecfb4fe188dbdaf68143adb7eee80a86182f9e3ad82eb0be944a" },
+      { name: "sở thú rỗng không có chân", code: "Zoo().total_legs()", sha256: "d856c49e60a43765ec4b3421ee9cc1bec5f5ad8865420ba671798b775cc2117d" },
+      { name: "tiếng kêu theo thứ tự thêm", code: "(lambda z: (z.add(Duck('Q')), z.add(Dog('Lu')), z.chorus())[2])(Zoo())", sha256: "8d1c33ff5b81fb283367a349de5bd5534cbcb08ee32ede211e8dff6c42e6a1de" },
+      { name: "sở thú rỗng không có tiếng kêu", code: "Zoo().chorus()", sha256: "3ac424f693ba62b9062a810442bafaefbec477b8ad11c958fd70a40dfd05cc53" }
+    ]
+  },
+  {
+    id: "L2_08_payroll", level: 2, points: 15, title: "Bảng lương",
+    statement_md: `# L2_08 — Bảng lương
+
+*Level 2 · 15 điểm · Nộp file \`solution.py\`*
+
+## Yêu cầu
+
+- **Bước 1.** \`Employee(name)\` có \`salary()\` báo \`NotImplementedError\`.
+- **Bước 2.** \`FullTime(name, base, hourly, overtime_hours=0)\`: \`round(base + overtime_hours * hourly * 1.5)\`. \`PartTime(name, hours, rate)\`: \`round(hours * rate)\`. \`Intern(name, stipend=3_000_000)\`: \`round(stipend)\`.
+- **Bước 3.** \`Payroll\`: \`add(emp)\`, \`total()\`, \`ranking()\` (lương giảm dần, bằng nhau tên tăng dần), \`highest_paid()\` (rỗng trả \`None\`).
+
+Không được dùng import.`,
+    starter: `class Employee:
+    def __init__(self, name):
+        # TODO
+        pass
+
+    def salary(self):
+        # TODO
+        pass
+
+
+class FullTime(Employee):
+    def __init__(self, name, base, hourly, overtime_hours=0):
+        # TODO
+        pass
+
+    def salary(self):
+        # TODO
+        pass
+
+
+class PartTime(Employee):
+    def __init__(self, name, hours, rate):
+        # TODO
+        pass
+
+    def salary(self):
+        # TODO
+        pass
+
+
+class Intern(Employee):
+    def __init__(self, name, stipend=3_000_000):
+        # TODO
+        pass
+
+    def salary(self):
+        # TODO
+        pass
+
+
+class Payroll:
+    def __init__(self):
+        # TODO
+        pass
+
+    def add(self, emp):
+        # TODO
+        pass
+
+    def total(self):
+        # TODO
+        pass
+
+    def ranking(self):
+        # TODO
+        pass
+
+    def highest_paid(self):
+        # TODO
+        pass`,
+    allowed_imports: [],
+    public_tests: [
+      { name: "toàn thời gian có tăng ca", code: "FullTime('An', 10_000_000, 50_000, 4).salary()", expected: "10300000" },
+      { name: "bán thời gian", code: "PartTime('Bình', 40, 60_000).salary()", expected: "2400000" },
+      { name: "thực tập có trợ cấp mặc định", code: "Intern('Cường').salary()", expected: "3000000" },
+      { name: "tổng lương bảng", code: "(lambda p: (p.add(Intern('Cường')), p.add(PartTime('Bình', 40, 60_000)), p.total())[2])(Payroll())", expected: "5400000" }
+    ],
+    hidden_tests: [
+      { name: "làm tròn lương bán thời gian", code: "PartTime('A', 2.4, 33_333).salary()", sha256: "facc8e8aff85c34120b9a6c417393f42e2166ac22e3a2a26bd00c5746824a681" },
+      { name: "tăng ca nhiều giờ", code: "FullTime('B', 8_000_000, 40_000, 10).salary()", sha256: "ab7c6bf57a8f1b1331c0289d78cf82e9f04e79ddd05b564f7c06dd85dd38800a" },
+      { name: "tăng ca mặc định bằng 0", code: "FullTime('C', 5_000_000, 100_000).salary()", sha256: "7be7e11cbea2be2b007bdd2c5b37b29d812b5fcea93231fa043f1073c2f9432f" },
+      { name: "thực tập với trợ cấp khác", code: "Intern('D', 1_500_000).salary()", sha256: "6f74ef8635d7e2edff93563487bfe5714ebf2fa8df8cec722d1a14a82fbfd4ca" },
+      { name: "xếp hạng: bằng lương thì theo tên", code: "(lambda p: (p.add(Intern('Zed')), p.add(Intern('Ann')), p.add(PartTime('Mid', 100, 30_000)), p.ranking())[3])(Payroll())", sha256: "b168a4589d6fe47e54ebc216aaa3c4fdb25933ec878b492f3f2c9793897260be" },
+      { name: "xếp hạng giảm dần", code: "(lambda p: (p.add(FullTime('Lan', 9_000_000, 0)), p.add(Intern('Hoa')), p.add(PartTime('Tu', 100, 30_000)), p.ranking())[3])(Payroll())", sha256: "e470255b4e001554a1a491aa1da26f49986b11ba02bbd61a474ef82fc2aa711e" },
+      { name: "người lương cao nhất", code: "(lambda p: (p.add(Intern('Hoa')), p.add(FullTime('Lan', 9_000_000, 0)), p.highest_paid())[2])(Payroll())", sha256: "7710c8964ea6c78e338050dba9bccfb4a3898fdfa013f2326af323ccb28e32c7" },
+      { name: "bảng rỗng không có người lương cao nhất", code: "Payroll().highest_paid() is None", sha256: "baa537446e3fc0fe8554e8c42f91dd2a6a7d2409a2be403a7af301a706cf37f8" },
+      { name: "bảng rỗng tổng bằng 0", code: "Payroll().total()", sha256: "7051bd4dfa792113b5f26983ff04c151b0c48fda4e25244d81049f1fbbc394a6" },
+      { name: "lớp cha báo NotImplementedError", code: "raises(NotImplementedError, lambda: Employee('x').salary())", sha256: "7f44127ba7791e9ce1cc2995a8368ec501c044586818977d863e906f0b2af339" }
+    ]
+  },
+  {
+    id: "L2_09_parking", level: 2, points: 15, title: "Gửi xe",
+    statement_md: `# L2_09 — Gửi xe
+
+*Level 2 · 15 điểm · Nộp file \`solution.py\`*
+
+## Yêu cầu
+
+- **Bước 1.** \`Vehicle(plate)\` có biến lớp \`first_rate\`, \`next_rate\`, \`overnight_fee\`.
+- **Bước 2.** \`fee(minutes, overnight=False)\`: làm tròn lên theo giờ (0 phút tính 1 giờ, \`minutes < 0\` báo \`ValueError\`).
+- **Bước 3.** \`Bicycle\` (2000, 1000, 5000), \`Motorbike\` (5000, 3000, 10000), \`Car\` (25000, 15000, 50000).
+- **Bước 4.** \`ParkingLot(capacity)\`: \`check_in(vehicle, minute)\`, \`check_out(plate, minute, overnight=False)\`, \`revenue()\`.
+
+Không được dùng import.`,
+    starter: `class Vehicle:
+    first_rate = 0
+    next_rate = 0
+    overnight_fee = 0
+
+    def __init__(self, plate):
+        # TODO
+        pass
+
+    def fee(self, minutes, overnight=False):
+        # TODO
+        pass
+
+
+class Bicycle(Vehicle):
+    first_rate = 0     # TODO
+    next_rate = 0      # TODO
+    overnight_fee = 0  # TODO
+
+
+class Motorbike(Vehicle):
+    first_rate = 0     # TODO
+    next_rate = 0      # TODO
+    overnight_fee = 0  # TODO
+
+
+class Car(Vehicle):
+    first_rate = 0     # TODO
+    next_rate = 0      # TODO
+    overnight_fee = 0  # TODO
+
+
+class ParkingLot:
+    def __init__(self, capacity):
+        # TODO
+        pass
+
+    def check_in(self, vehicle, minute):
+        # TODO
+        pass
+
+    def check_out(self, plate, minute, overnight=False):
+        # TODO
+        pass
+
+    def revenue(self):
+        # TODO
+        pass`,
+    allowed_imports: [],
+    public_tests: [
+      { name: "xe đạp 1 giờ", code: "Bicycle('X1').fee(60)", expected: "2000" },
+      { name: "xe máy qua đêm 150 phút", code: "Motorbike('M1').fee(150, True)", expected: "21000" },
+      { name: "ô tô 61 phút tính 2 giờ", code: "Car('C1').fee(61)", expected: "40000" },
+      { name: "lấy xe ra và cộng doanh thu", code: "(lambda k: (k.check_in(Car('29A'), 0), k.check_out('29A', 90), k.revenue())[2])(ParkingLot(2))", expected: "40000" }
+    ],
+    hidden_tests: [
+      { name: "0 phút tính 1 giờ", code: "Car('A').fee(0)", sha256: "dd1bd57d6a301d6a68d84bdcfbb0b182dc23a9b5bfde3d9b02f16f8d25b8a1f6" },
+      { name: "1 phút tính 1 giờ", code: "Bicycle('A').fee(1)", sha256: "322b027f184c3424c9f1072277f6511c170b9e20069c28c845b54729c7413c40" },
+      { name: "121 phút tính 3 giờ", code: "Bicycle('A').fee(121)", sha256: "d72c162b8d645016858401382ade419dff5077ae5e10e424a8ae10d6d82b1ce0" },
+      { name: "ô tô đúng 60 phút", code: "Car('A').fee(60)", sha256: "dd1bd57d6a301d6a68d84bdcfbb0b182dc23a9b5bfde3d9b02f16f8d25b8a1f6" },
+      { name: "phụ thu qua đêm", code: "Bicycle('A').fee(30, True)", sha256: "05355f25b5f7ff16a2aa6b919e2e1c9b90f39a0831d932965864536a07d23e70" },
+      { name: "phút âm báo lỗi", code: "raises(ValueError, lambda: Car('A').fee(-1))", sha256: "b11c02c2e7dd1b8b947c87ea408e849d72feefe7db04fa8b6b4f3351258a4ab5" },
+      { name: "bãi đầy không cho vào", code: "(lambda k: (k.check_in(Bicycle('A'), 0), k.check_in(Bicycle('B'), 0), k.check_in(Bicycle('C'), 0)))(ParkingLot(2))", sha256: "37b7f44955dc0f5bb68ce5ff8dfeb5c5f63a2d77efe1ba041b4c3303c6e9f017" },
+      { name: "check-in trùng biển số", code: "(lambda k: (k.check_in(Bicycle('A'), 0), k.check_in(Motorbike('A'), 5), k.revenue()))(ParkingLot(5))", sha256: "0b65a8460d8a6399542a45f3640a573c60842fe5d187d11dd8e6cc851602ddf3" },
+      { name: "check-out xe không có báo lỗi", code: "raises(ValueError, lambda: ParkingLot(3).check_out('ZZ', 10))", sha256: "b11c02c2e7dd1b8b947c87ea408e849d72feefe7db04fa8b6b4f3351258a4ab5" },
+      { name: "doanh thu cộng dồn qua nhiều xe", code: "(lambda k: (k.check_in(Bicycle('A'), 0), k.check_in(Motorbike('B'), 0), k.check_out('A', 30), k.check_out('B', 130), k.revenue()))(ParkingLot(5))", sha256: "7d32e272ca9b19ff3bd06b208af8eee457f3b0923419526e8429355652ced79b" },
+      { name: "check-out qua đêm", code: "(lambda k: (k.check_in(Car('C'), 100), k.check_out('C', 200, True)))(ParkingLot(1))", sha256: "5efe607100dceeba4d0afb235ffe94e250fcff4ebec2d49a0b8c34fc46a6d1b4" },
+      { name: "xe ra rồi vào lại được", code: "(lambda k: (k.check_in(Bicycle('A'), 0), k.check_out('A', 10), k.check_in(Bicycle('A'), 20)))(ParkingLot(1))", sha256: "8c176e49ac88e98c0e7ff50ee6e3177a5fe33c97486284768188b07bb11eafeb" }
+    ]
+  },
+  {
+    id: "L3_10_transcript", level: 3, points: 20, title: "Bảng điểm",
+    statement_md: `# L3_10 — Bảng điểm
+
+*Level 3 · 20 điểm · Nộp file \`solution.py\`*
+
+## Yêu cầu
+
+- **Bước 1.** \`Course(code, name, credits)\`: tín chỉ phải nguyên dương, sai báo \`ValueError\`.
+- **Bước 2.** \`Transcript(student_name)\`: \`add_result(course, score10)\` với \`score10\` trong \`[0, 10]\`; học lại giữ điểm cao nhất.
+- **Bước 3.** Thang điểm: \`>=9.5\` A+ (4.0), \`>=8.5\` A (4.0), \`>=8.0\` B+ (3.5), \`>=7.0\` B (3.0), \`>=6.5\` C+ (2.5), \`>=5.5\` C (2.0), \`>=5.0\` D+ (1.5), \`>=4.0\` D (1.0), \`<4.0\` F (0.0).
+- **Bước 4.** \`letter(code)\`, \`point4(code)\`, \`gpa()\` (làm tròn 2 chữ số), \`total_credits()\` (không tính F), \`failed_courses()\` (tăng dần).
+
+Không được dùng import.`,
+    starter: `class Course:
+    def __init__(self, code, name, credits):
+        # TODO
+        pass
+
+
+class Transcript:
+    def __init__(self, student_name):
+        # TODO
+        pass
+
+    def add_result(self, course, score10):
+        # TODO
+        pass
+
+    def letter(self, code):
+        # TODO
+        pass
+
+    def point4(self, code):
+        # TODO
+        pass
+
+    def gpa(self):
+        # TODO
+        pass
+
+    def total_credits(self):
+        # TODO
+        pass
+
+    def failed_courses(self):
+        # TODO
+        pass`,
+    allowed_imports: [],
+    public_tests: [
+      { name: "điểm chữ 9.0", code: "(lambda t: (t.add_result(Course('IT1110', 'Tin học', 3), 9.0) or t.letter('IT1110')))(Transcript('An'))", expected: "'A'" },
+      { name: "điểm hệ 4 của 9.0", code: "(lambda t: (t.add_result(Course('IT1110', 'Tin học', 3), 9.0) or t.point4('IT1110')))(Transcript('An'))", expected: "4.0" },
+      { name: "GPA hai môn", code: "(lambda t: (t.add_result(Course('IT1110', 'Tin học', 3), 9.0) or t.add_result(Course('MI1111', 'Giải tích', 4), 6.0) or t.gpa()))(Transcript('An'))", expected: "2.86" },
+      { name: "tín chỉ 0 báo lỗi", code: "raises(ValueError, lambda: Course('X', 'Y', 0))", expected: "'raised ValueError'" }
+    ],
+    hidden_tests: [
+      { name: "ranh giới 8.5 là A, 8.49 là B+", code: "(lambda t: (t.add_result(Course('X1', 'a', 1), 8.5) or t.letter('X1'), t.add_result(Course('X2', 'b', 1), 8.49) or t.letter('X2')))(Transcript('An'))", sha256: "382d474bac660d5248e5f5a25ac824b0791b26cfd646dfa0ff7fdcf80cc7667b" },
+      { name: "ranh giới 4.0 là D, 3.99 là F", code: "(lambda t: (t.add_result(Course('X3', 'c', 1), 4.0) or t.letter('X3'), t.add_result(Course('X4', 'd', 1), 3.99) or t.letter('X4')))(Transcript('An'))", sha256: "fd5b21e3b82948156780c18906f9744a2126e57f6a2137e33b528b1abba8a80e" },
+      { name: "học lại giữ điểm cao nhất", code: "(lambda t: (t.add_result(Course('X1', 'a', 3), 5.0) or t.add_result(Course('X1', 'a', 3), 9.0) or t.add_result(Course('X1', 'a', 3), 6.0) or t.letter('X1')))(Transcript('An'))", sha256: "269a3f84031073d912375d16b80a7574d9461012d184c954d792a035bf7c99da" },
+      { name: "học lại từ F lên qua thì hết trong danh sách F", code: "(lambda t: (t.add_result(Course('X1', 'a', 3), 2.0) or t.failed_courses(), t.add_result(Course('X1', 'a', 3), 7.0) or t.failed_courses()))(Transcript('An'))", sha256: "20de233d567f8d66265b9bd6e9d1d16ecd6c699deeef1b8b7037a93c7593ffd4" },
+      { name: "F tính vào GPA nhưng không vào tín chỉ đậu", code: "(lambda t: (t.add_result(Course('X1', 'a', 3), 2.0) or t.add_result(Course('X2', 'b', 4), 9.0) or (t.total_credits(), t.gpa())))(Transcript('An'))", sha256: "9401a98907e598a498ee47c5403c710275d4966d8ce670340ec789931ebc2aa6" },
+      { name: "môn chưa học báo lỗi", code: "raises(ValueError, lambda: Transcript('An').letter('ZZ'))", sha256: "a00537428efa98edf88b36dec9b25311da318484cc5767968e2cd94656b445b8" },
+      { name: "bảng rỗng có GPA 0.0", code: "Transcript('An').gpa()", sha256: "f8129ebef9ea1664a61a31324e923e99d8bbe534194ee43edbab983d455f80fc" },
+      { name: "điểm ngoài [0, 10] báo lỗi", code: "raises(ValueError, lambda: Transcript('An').add_result(Course('X1', 'a', 2), 10.5))", sha256: "a00537428efa98edf88b36dec9b25311da318484cc5767968e2cd94656b445b8" },
+      { name: "GPA có trọng số làm tròn", code: "(lambda t: (t.add_result(Course('X1', 'a', 3), 9.0) or t.add_result(Course('X2', 'b', 2), 7.5) or t.add_result(Course('X3', 'c', 4), 6.0) or t.gpa()))(Transcript('An'))", sha256: "288b37431635275f2eb6ee231e21cc85eab0df388a23c8a89f34d012abd73860" },
+      { name: "danh sách môn F được sắp xếp", code: "(lambda t: (t.add_result(Course('MI2', 'a', 2), 1.0) or t.add_result(Course('IT1', 'b', 2), 3.0) or t.add_result(Course('EE3', 'c', 2), 8.0) or t.failed_courses()))(Transcript('An'))", sha256: "fe4b4fb5f9f43ca56eda74249c0d17da5b63180ff52a0ff3bf4f7080caba652f" },
+      { name: "tín chỉ âm báo lỗi", code: "raises(ValueError, lambda: Course('X', 'Y', -2))", sha256: "a00537428efa98edf88b36dec9b25311da318484cc5767968e2cd94656b445b8" }
+    ]
+  },
+  {
+    id: "L3_11_library", level: 3, points: 20, title: "Thư viện",
+    statement_md: `# L3_11 — Thư viện
+
+*Level 3 · 20 điểm · Nộp file \`solution.py\`*
+
+## Yêu cầu
+
+- **Bước 1.** \`FINE_PER_DAY = 5000\`, \`LOAN_DAYS = 14\`, \`MAX_LOANS = 3\`.
+- **Bước 2.** \`Book(isbn, title, copies=1)\`, \`Member(member_id, name, limit=3)\`.
+- **Bước 3.** \`Library\`: \`add_book(book)\`, \`add_member(member)\`, \`available(isbn)\`, \`borrow(member_id, isbn, day)\`, \`return_book(member_id, isbn, day)\`, \`pay(member_id, amount)\`, \`fines_of(member_id)\`, \`borrowed_by(member_id)\`.
+
+Không được dùng import.`,
+    starter: `FINE_PER_DAY = 5000
+LOAN_DAYS = 14
+MAX_LOANS = 3
+
+
+class Book:
+    def __init__(self, isbn, title, copies=1):
+        # TODO
+        pass
+
+
+class Member:
+    def __init__(self, member_id, name, limit=MAX_LOANS):
+        # TODO
+        pass
+
+
+class Library:
+    def __init__(self):
+        # TODO
+        pass
+
+    def add_book(self, book):
+        # TODO
+        pass
+
+    def add_member(self, member):
+        # TODO
+        pass
+
+    def available(self, isbn):
+        # TODO
+        pass
+
+    def borrow(self, member_id, isbn, day):
+        # TODO
+        pass
+
+    def return_book(self, member_id, isbn, day):
+        # TODO
+        pass
+
+    def pay(self, member_id, amount):
+        # TODO
+        pass
+
+    def fines_of(self, member_id):
+        # TODO
+        pass
+
+    def borrowed_by(self, member_id):
+        # TODO
+        pass`,
+    allowed_imports: [],
+    public_tests: [
+      { name: "mượn rồi xem số bản còn", code: "(lambda lib: lib.add_book(Book('111', 'Dế Mèn', 2)) or lib.add_member(Member('M1', 'An')) or lib.borrow('M1', '111', 1) or lib.available('111'))(Library())", expected: "1" },
+      { name: "trả sau hạn 1 ngày", code: "(lambda lib: lib.add_book(Book('111', 'Dế Mèn', 2)) or lib.add_member(Member('M1', 'An')) or lib.borrow('M1', '111', 1) or lib.return_book('M1', '111', 16))(Library())", expected: "5000" },
+      { name: "trả thừa tiền khi thanh toán", code: "(lambda lib: lib.add_book(Book('111', 'Dế Mèn', 2)) or lib.add_member(Member('M1', 'An')) or lib.borrow('M1', '111', 1) or (lib.return_book('M1', '111', 16), lib.pay('M1', 8000)))(Library())", expected: "(5000, 3000)" },
+      { name: "mượn khi chưa có thành viên báo lỗi", code: "raises(ValueError, lambda: Library().borrow('M1', '111', 1))", expected: "'raised ValueError'" }
+    ],
+    hidden_tests: [
+      { name: "mượn ngày 1 trả ngày 15 không phạt", code: "(lambda lib: lib.add_book(Book('111', 'Dế Mèn', 2)) or lib.add_member(Member('M1', 'An')) or lib.borrow('M1', '111', 1) or lib.return_book('M1', '111', 15))(Library())", sha256: "390da25aedc6eeaa399acc205a2a05ea342cc878bc801fd1099ecb64c05852a6" },
+      { name: "trả quá hạn 3 ngày", code: "(lambda lib: lib.add_book(Book('111', 'Dế Mèn', 2)) or lib.add_member(Member('M1', 'An')) or lib.borrow('M1', '111', 1) or lib.return_book('M1', '111', 18))(Library())", sha256: "99bb610d84d5e89e3de91a398ef683cdc2f236e6913ed923269283a039f40463" },
+      { name: "nhiều bản cùng ISBN cộng dồn", code: "(lambda lib: lib.add_book(Book('111', 'Dế Mèn', 2)) or lib.add_book(Book('111', 'Dế Mèn', 1)) or lib.available('111'))(Library())", sha256: "ed619eb5abb0a04a9ddcefc0b36b1d14c7da337e45e79a2ab39152465a920d1f" },
+      { name: "hết bản thì không mượn được", code: "(lambda lib: lib.add_book(Book('111', 'Dế Mèn', 1)) or lib.add_member(Member('M1', 'An')) or lib.add_member(Member('M2', 'Bình')) or lib.borrow('M1', '111', 1) or raises(ValueError, lambda: lib.borrow('M2', '111', 2)))(Library())", sha256: "e5b6ad062b4d7ebf513937caf320a1d97cfa0ca6e2615ff5cc3461689034886a" },
+      { name: "đạt giới hạn mượn", code: "(lambda lib: lib.add_book(Book('1', 'a', 1)) or lib.add_book(Book('2', 'b', 1)) or lib.add_book(Book('3', 'c', 1)) or lib.add_book(Book('4', 'd', 1)) or lib.add_member(Member('M1', 'An')) or lib.borrow('M1', '1', 1) or lib.borrow('M1', '2', 1) or lib.borrow('M1', '3', 1) or raises(ValueError, lambda: lib.borrow('M1', '4', 1)))(Library())", sha256: "e5b6ad062b4d7ebf513937caf320a1d97cfa0ca6e2615ff5cc3461689034886a" },
+      { name: "đang mượn đúng cuốn đó thì không mượn thêm", code: "(lambda lib: lib.add_book(Book('1', 'a', 2)) or lib.add_member(Member('M1', 'An')) or lib.borrow('M1', '1', 1) or raises(ValueError, lambda: lib.borrow('M1', '1', 2)))(Library())", sha256: "e5b6ad062b4d7ebf513937caf320a1d97cfa0ca6e2615ff5cc3461689034886a" },
+      { name: "đang nợ bị chặn, trả hết nợ thì mượn lại được", code: "(lambda lib: lib.add_book(Book('1', 'a', 3)) or lib.add_member(Member('M1', 'An')) or lib.borrow('M1', '1', 1) or (lib.return_book('M1', '1', 16), raises(ValueError, lambda: lib.borrow('M1', '1', 2)), lib.pay('M1', 5000), lib.borrow('M1', '1', 3) or lib.available('1')))(Library())", sha256: "2b7a4be5d9f524d050b517adb0acd1b82dc8aa83fd7db9d61654eca51c2e9e1f" },
+      { name: "trả một phần nợ", code: "(lambda lib: lib.add_book(Book('1', 'a', 3)) or lib.add_member(Member('M1', 'An')) or lib.borrow('M1', '1', 1) or (lib.return_book('M1', '1', 16), lib.pay('M1', 2000), lib.fines_of('M1')))(Library())", sha256: "379a46108e8a1ac5b79d1fc48c4ed07a4fc62155bdbe78fb9286ce7ae8f125fa" },
+      { name: "danh sách sách đang mượn đã sắp xếp", code: "(lambda lib: lib.add_book(Book('3', 'c', 1)) or lib.add_book(Book('1', 'a', 1)) or lib.add_member(Member('M1', 'An')) or lib.borrow('M1', '3', 1) or lib.borrow('M1', '1', 1) or lib.borrowed_by('M1'))(Library())", sha256: "80b54e912952394bc2e93b5bf53ae11fa2b8a7503ef627c473760fc4cd24b483" },
+      { name: "trả sách chưa mượn báo lỗi", code: "(lambda lib: lib.add_book(Book('1', 'a', 1)) or lib.add_member(Member('M1', 'An')) or raises(ValueError, lambda: lib.return_book('M1', '1', 5)))(Library())", sha256: "e5b6ad062b4d7ebf513937caf320a1d97cfa0ca6e2615ff5cc3461689034886a" }
+    ]
+  },
+  {
+    id: "L3_12_caro", level: 3, points: 20, title: "Cờ caro 3×3",
+    statement_md: `# L3_12 — Cờ caro 3×3
+
+*Level 3 · 20 điểm · Nộp file \`solution.py\`*
+
+## Yêu cầu
+
+- **Bước 1.** \`Board()\` là bàn 3×3 rỗng, \`X\` đi trước. \`current_player()\`.
+- **Bước 2.** \`move(r, c)\` đặt quân và đổi lượt (ngoài bàn, đã có quân, hoặc ván đã xong thì báo \`ValueError\`).
+- **Bước 3.** \`winner()\` (\`'X'\`, \`'O'\`, \`None\`), \`is_draw()\`, \`str(board)\` (ô trống là \`'.'\`), \`undo()\`.
+- **Bước 4.** Hàm ngoài lớp \`play(moves)\` trả về \`'X'\`, \`'O'\`, \`'draw'\` hoặc \`'ongoing'\`.
+
+Không được dùng import.`,
+    starter: `class Board:
+    def __init__(self):
+        # TODO
+        pass
+
+    def move(self, r, c):
+        # TODO
+        pass
+
+    def current_player(self):
+        # TODO
+        pass
+
+    def winner(self):
+        # TODO
+        pass
+
+    def is_draw(self):
+        # TODO
+        pass
+
+    def __str__(self):
+        # TODO
+        pass
+
+    def undo(self):
+        # TODO
+        pass
+
+
+def play(moves):
+    # TODO
+    pass`,
+    allowed_imports: [],
+    public_tests: [
+      { name: "X thắng đường chéo", code: "play([(0, 0), (0, 1), (1, 1), (0, 2), (2, 2)])", expected: "'X'" },
+      { name: "in bàn sau hai nước", code: "(lambda b: b.move(0, 0) or b.move(0, 2) or str(b))(Board())", expected: "'X.O\\n...\\n...'" },
+      { name: "hòa khi đầy bàn", code: "play([(0, 0), (0, 1), (0, 2), (1, 1), (1, 0), (1, 2), (2, 1), (2, 0), (2, 2)])", expected: "'draw'" },
+      { name: "đánh vào ô đã có quân báo lỗi", code: "raises(ValueError, lambda: play([(0, 0), (0, 0)]))", expected: "'raised ValueError'" }
+    ],
+    hidden_tests: [
+      { name: "X thắng đường chéo phụ", code: "play([(0, 2), (0, 0), (1, 1), (0, 1), (2, 0)])", sha256: "c8ee6e26faf9327bb96ded1986aa2a34a07ca13a5ac7c427744ecb992c1f6e76" },
+      { name: "X thắng ở nước thứ 9 không báo hòa", code: "play([(0, 0), (0, 1), (1, 0), (1, 1), (1, 2), (0, 2), (2, 1), (2, 2), (2, 0)])", sha256: "c8ee6e26faf9327bb96ded1986aa2a34a07ca13a5ac7c427744ecb992c1f6e76" },
+      { name: "đi tiếp sau khi thắng báo lỗi", code: "raises(ValueError, lambda: play([(0, 0), (1, 0), (0, 1), (1, 1), (0, 2), (2, 2)]))", sha256: "8cb872d174a26679e68daa2ccdce60f34c52f150268d48e7c53639a4c5f7df61" },
+      { name: "undo sau khi thắng mở lại ván", code: "(lambda b: (b.move(0, 0) or b.move(1, 0) or b.move(1, 1) or b.move(2, 0) or b.move(2, 2) or (b.winner(), b.undo() or b.current_player(), b.winner() is None)))(Board())", sha256: "922ca49f7cbd22a408a6cbb253123f2fb1fa5d5911ac35bf7cffc1bc104df174" },
+      { name: "undo trả đúng lượt người chơi", code: "(lambda b: (b.move(0, 0) or b.move(1, 1) or b.move(2, 2) or b.undo() or b.current_player()))(Board())", sha256: "c8ee6e26faf9327bb96ded1986aa2a34a07ca13a5ac7c427744ecb992c1f6e76" },
+      { name: "undo khi không còn nước báo lỗi", code: "raises(ValueError, lambda: Board().undo())", sha256: "8cb872d174a26679e68daa2ccdce60f34c52f150268d48e7c53639a4c5f7df61" },
+      { name: "chưa đủ điều kiện thắng là đang chơi", code: "play([(0, 0), (1, 1)])", sha256: "fc911fddfaec203eeb2f2eb0c0badb7b9c43a7ed6aadd601662807d8ef55ae06" },
+      { name: "bàn rỗng in ba dòng dấu chấm", code: "str(Board())", sha256: "de026129b8ee9c17af22dd8a12a01bbb77af775435a696805cdca3a844bcdb83" },
+      { name: "O thắng hàng giữa", code: "play([(0, 0), (1, 0), (0, 1), (1, 1), (2, 2), (1, 2)])", sha256: "30e97e0c2c1216c1549f1e27a4f6749ee84ffa28ef7ef753259448dd46343b40" },
+      { name: "X thắng cột giữa", code: "play([(0, 1), (0, 0), (1, 1), (1, 0), (2, 1)])", sha256: "c8ee6e26faf9327bb96ded1986aa2a34a07ca13a5ac7c427744ecb992c1f6e76" },
+      { name: "người đi lượt đầu là X", code: "(lambda b: (b.current_player(), b.move(0, 0) or b.current_player()))(Board())", sha256: "affd557c21c726ec2934f4e9dd829add3089b3a3a359529b6ba68a458d77cfcf" },
+      { name: "ô ngoài bàn báo lỗi", code: "raises(ValueError, lambda: Board().move(3, 0))", sha256: "8cb872d174a26679e68daa2ccdce60f34c52f150268d48e7c53639a4c5f7df61" }
+    ]
+  },
+  {
+    id: "L3_13_cart", level: 3, points: 20, title: "Giỏ hàng",
+    statement_md: `# L3_13 — Giỏ hàng
+
+*Level 3 · 20 điểm · Nộp file \`solution.py\`*
+
+## Yêu cầu
+
+- **Bước 1.** \`Product(sku, name, price)\`: giá dương.
+- **Bước 2.** \`Cart\`: \`add(product, qty=1)\`, \`remove(sku, qty=None)\`, \`subtotal()\`, \`items()\`.
+- **Bước 3.** \`DiscountCode(code, min_subtotal=0)\`, \`PercentCode(code, percent, max_off=None, min_subtotal=0)\`, \`FixedCode(code, amount, min_subtotal=0)\`.
+- **Bước 4.** \`apply_codes(codes)\` chọn mã giảm nhiều nhất; \`total()\` tính lại theo giỏ hiện tại, không âm.
+
+Không được dùng import.`,
+    starter: `class Product:
+    def __init__(self, sku, name, price):
+        # TODO
+        pass
+
+
+class DiscountCode:
+    def __init__(self, code, min_subtotal=0):
+        # TODO
+        pass
+
+    def discount(self, subtotal):
+        # TODO
+        pass
+
+
+class PercentCode(DiscountCode):
+    def __init__(self, code, percent, max_off=None, min_subtotal=0):
+        # TODO
+        pass
+
+    def discount(self, subtotal):
+        # TODO
+        pass
+
+
+class FixedCode(DiscountCode):
+    def __init__(self, code, amount, min_subtotal=0):
+        # TODO
+        pass
+
+    def discount(self, subtotal):
+        # TODO
+        pass
+
+
+class Cart:
+    def __init__(self):
+        # TODO
+        pass
+
+    def add(self, product, qty=1):
+        # TODO
+        pass
+
+    def remove(self, sku, qty=None):
+        # TODO
+        pass
+
+    def subtotal(self):
+        # TODO
+        pass
+
+    def items(self):
+        # TODO
+        pass
+
+    def apply_codes(self, codes):
+        # TODO
+        pass
+
+    def total(self):
+        # TODO
+        pass`,
+    allowed_imports: [],
+    public_tests: [
+      { name: "tổng tiền hàng", code: "(lambda c: (c.add(Product('A1', 'Bút', 10_000), 2) or c.add(Product('B2', 'Vở', 15_000)) or c.subtotal()))(Cart())", expected: "35000" },
+      { name: "danh sách sản phẩm theo sku", code: "(lambda c: (c.add(Product('B2', 'Vở', 15_000)) or c.add(Product('A1', 'Bút', 10_000), 2) or c.items()))(Cart())", expected: "[('A1', 2), ('B2', 1)]" },
+      { name: "bỏ một phần số lượng", code: "(lambda c: (c.add(Product('A1', 'Bút', 10_000), 3) or c.remove('A1', 1) or c.items()))(Cart())", expected: "[('A1', 2)]" },
+      { name: "giảm phần trăm có trần", code: "(lambda c: (c.add(Product('A1', 'Bút', 100_000), 2) or (c.apply_codes([PercentCode('SALE20', 20, max_off=30_000)]), c.total())))(Cart())", expected: "('SALE20', 170000)" }
+    ],
+    hidden_tests: [
+      { name: "cộng dồn cùng một sku", code: "(lambda c: (c.add(Product('A1', 'Bút', 10_000)) or c.add(Product('A1', 'Bút', 10_000), 2) or c.items()))(Cart())", sha256: "4e66f4103dd60653cb41b6d002940c52453f781274368feb9b66d673e58ca659" },
+      { name: "số lượng không dương báo lỗi", code: "raises(ValueError, lambda: Cart().add(Product('A1', 'Bút', 10_000), 0))", sha256: "694bb948756c303a74b3cab599f0382f60dce962e3ae640f961fd49b7f944be4" },
+      { name: "bỏ hết dòng khi không truyền số lượng", code: "(lambda c: (c.add(Product('A1', 'Bút', 10_000), 3) or c.remove('A1') or c.items()))(Cart())", sha256: "c7e6303d00ef4a56d33ebec695f12deb908c57e899180629c4eb1d4ce3debbff" },
+      { name: "bỏ đúng số lượng về 0 thì xóa dòng", code: "(lambda c: (c.add(Product('A1', 'Bút', 10_000), 2) or c.remove('A1', 2) or c.items()))(Cart())", sha256: "c7e6303d00ef4a56d33ebec695f12deb908c57e899180629c4eb1d4ce3debbff" },
+      { name: "giảm phần trăm không trần", code: "(lambda c: (c.add(Product('A1', 'Bút', 100_000), 2) or (c.apply_codes([PercentCode('P10', 10)]), c.total())))(Cart())", sha256: "5f5f3cf75432d8a8899253120ee5b0acee9173e492b512f7d4dd1c261dab854a" },
+      { name: "chưa đạt ngưỡng thì không áp mã", code: "(lambda c: (c.add(Product('A1', 'Bút', 50_000)) or (c.apply_codes([PercentCode('BIG', 10, min_subtotal=100_000)]) or 'không áp mã', c.total())))(Cart())", sha256: "ce357667abcf5128a064dd21be5b6f116c9c3b7c2efb057c185ae9bf1dcfb6ef" },
+      { name: "chọn mã tốt nhất giữa phần trăm có trần và cố định", code: "(lambda c: (c.add(Product('A1', 'Bút', 100_000), 2) or (c.apply_codes([PercentCode('P20', 20, max_off=30_000), FixedCode('F35', 35_000)]), c.total())))(Cart())", sha256: "64cba354290010004904a68e456a193182478cfa778b6907dc677e54f82b440f" },
+      { name: "mã cố định lớn hơn tiền hàng thì phải trả 0", code: "(lambda c: (c.add(Product('A1', 'Bút', 20_000)) or (c.apply_codes([FixedCode('F50', 50_000)]), c.total())))(Cart())", sha256: "577e3259b14fb187b37065d8460703986f6c62b7da36f39f69b2746f85643df8" },
+      { name: "mã cố định chưa đạt ngưỡng", code: "(lambda c: (c.add(Product('A1', 'Bút', 200_000)) or (c.apply_codes([FixedCode('F10', 10_000, min_subtotal=300_000)]) or 'không áp mã', c.total())))(Cart())", sha256: "20377f2cb6837a2d404c683f044c97f866087f5af2ca1d008885d45b02253e9d" },
+      { name: "bớt hàng làm mã mất hiệu lực", code: "(lambda c: (c.add(Product('A1', 'Bút', 100_000), 2) or (c.apply_codes([FixedCode('F20', 20_000, min_subtotal=150_000)]), c.remove('A1', 1) or c.total())))(Cart())", sha256: "b1331c6d27f7cc7a339a2079c0088d030d58cfa63a65998b76f0d4d281a63433" },
+      { name: "giỏ thêm hàng thì giảm tính lại", code: "(lambda c: (c.add(Product('A1', 'Bút', 100_000), 2) or (c.apply_codes([PercentCode('P10', 10)]), c.add(Product('B2', 'Vở', 100_000)) or c.total())))(Cart())", sha256: "ca103d901e821eb0a4d209b3a96cf8c92a092c7ffa457240ce13f5401af58dd1" },
+      { name: "làm tròn xuống khi tính phần trăm", code: "(lambda c: (c.add(Product('X', 'x', 15)) or (c.apply_codes([PercentCode('P10', 10)]), c.total())))(Cart())", sha256: "0070f4a4bb6af55f92d91ebdb080fc292ff6c1cacdc8d7b59674647dd50f2da9" }
+    ]
+  }
+];
+
+const STORAGE_KEY = "oop_contest_practice_v1";
+let state = { currentId: PROBLEMS[0].id, drafts: {}, scores: {} };
+let pyodide = null;
+let saveTimer = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = { ...state, ...JSON.parse(raw) };
+  } catch (e) {}
+}
+
+function saveStateNow() {
+  if (saveTimer) clearTimeout(saveTimer);
+  const editor = document.getElementById("code-editor");
+  if (editor && state.currentId) state.drafts[state.currentId] = editor.value;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const now = new Date().toLocaleTimeString("vi-VN");
+    document.getElementById("save-status").textContent = "✓ Đã lưu nháp lúc " + now;
+  } catch (e) {}
+}
+
+function scheduleSave() {
+  document.getElementById("save-status").textContent = "Đang lưu nháp...";
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveStateNow, 300);
+}
+
+window.addEventListener("beforeunload", saveStateNow);
+
+function renderMarkdown(md) {
+  let html = md.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  html = html.replace(/```([\s\S]*?)```/g, (_, code) => "<pre><code>" + code.trim() + "</code></pre>");
+  html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+  html = html.replace(/^# (.+)$/gm, "<h1>$1</h1>");
+  html = html.replace(/^## (.+)$/gm, "<h2>$1</h2>");
+  html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  html = html.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  html = html.replace(/((?:^- .+\n?)+)/gm, (block) => {
+    const items = block.trim().split("\n").map(l => "<li>" + l.replace(/^- /, "") + "</li>").join("");
+    return "<ul>" + items + "</ul>";
+  });
+  return html.split("\n\n").map(c => {
+    const trimmed = c.trim();
+    if (trimmed.startsWith("<h1") || trimmed.startsWith("<h2") || trimmed.startsWith("<pre") || trimmed.startsWith("<ul")) {
+      return trimmed;
+    }
+    return "<p>" + trimmed.replace(/\n/g, "<br>") + "</p>";
+  }).join("");
+}
+
+function updateLineNumbers() {
+  const lines = document.getElementById("code-editor").value.split("\n").length;
+  document.getElementById("line-numbers").innerHTML = Array.from({ length: lines }, (_, i) => i + 1).join("<br>");
+}
+
+function renderSidebar() {
+  const sidebar = document.getElementById("sidebar");
+  let totalPts = 0, maxPts = 0, solvedCount = 0, html = "";
+  [1, 2, 3].forEach(lvl => {
+    const items = PROBLEMS.filter(p => p.level === lvl);
+    html += `<div class="level-group"><div class="level-header">Level ${lvl}</div>`;
+    items.forEach(p => {
+      maxPts += p.points;
+      const sc = state.scores[p.id] || 0;
+      totalPts += sc;
+      if (sc === p.points) solvedCount++;
+      const dotClass = sc === p.points ? "done" : (sc > 0 ? "partial" : "");
+      const dotText = sc === p.points ? "✓" : (sc > 0 ? "•" : "");
+      const ptsLabel = sc > 0 ? `${sc}/${p.points}` : `${p.points}đ`;
+      html += `<div class="problem-item ${p.id === state.currentId ? "active" : ""}" onclick="selectProblem('${p.id}')">
+        <span class="prob-name"><span class="status-dot ${dotClass}">${dotText}</span>${p.title}</span>
+        <span class="prob-pts">${ptsLabel}</span>
+      </div>`;
+    });
+    html += "</div>";
+  });
+  sidebar.innerHTML = html;
+  document.getElementById("total-score-badge").textContent = `Điểm: ${Math.round(totalPts * 10) / 10} / ${maxPts}`;
+  document.getElementById("solved-count-badge").textContent = `Hoàn thành: ${solvedCount} / ${PROBLEMS.length}`;
+}
+
+function selectProblem(id) {
+  saveStateNow();
+  state.currentId = id;
+  saveStateNow();
+  const prob = PROBLEMS.find(p => p.id === id) || PROBLEMS[0];
+  document.getElementById("statement-pane").innerHTML = renderMarkdown(prob.statement_md);
+  const editor = document.getElementById("code-editor");
+  editor.value = state.drafts[prob.id] !== undefined ? state.drafts[prob.id] : prob.starter;
+  updateLineNumbers();
+  renderSidebar();
+}
+
+function resetStarter() {
+  const prob = PROBLEMS.find(p => p.id === state.currentId);
+  if (!prob) return;
+  if (confirm("Khôi phục code về khung ban đầu?")) {
+    document.getElementById("code-editor").value = prob.starter;
+    updateLineNumbers();
+    saveStateNow();
+  }
+}
+
+function loadScriptAsync(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = reject;
+    document.body.appendChild(s);
+  });
+}
+
+async function initPyodideEngine() {
+  try {
+    await loadScriptAsync("https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js");
+    pyodide = await loadPyodide();
+    await pyodide.runPythonAsync(`
+import ast, hashlib, json
+FORBIDDEN_NAMES = {"math", "random", "input", "open", "eval", "exec", "__import__", "importlib"}
+def raises(exc, fn):
+    try:
+        fn()
+    except exc:
+        return "raised " + exc.__name__
+    except Exception as e:
+        return type(e).__name__
+    return "no error"
+
+def grade_submission(user_code, problem_json_str):
+    prob = json.loads(problem_json_str)
+    allowed = set(prob.get("allowed_imports", []))
+    try:
+        tree = ast.parse(user_code)
+    except SyntaxError as e:
+        return json.dumps({"compile_error": f"SyntaxError (dòng {e.lineno}): {e.msg}"})
+    mods, names = set(), set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            mods.update(a.name.split(".")[0] for a in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            mods.add((node.module or "").split(".")[0])
+        elif isinstance(node, ast.Name):
+            names.add(node.id)
+    bad_mods = sorted(mods - allowed)
+    if bad_mods:
+        return json.dumps({"compile_error": f"Không được phép import: {', '.join(bad_mods)}"})
+    bad_names = sorted(names & FORBIDDEN_NAMES)
+    if bad_names:
+        return json.dumps({"compile_error": f"Dùng hàm/tên bị cấm: {', '.join(bad_names)}"})
+    base_ns = {"raises": raises}
+    try:
+        exec(compile(tree, "<solution>", "exec"), base_ns)
+    except Exception as e:
+        return json.dumps({"compile_error": f"{type(e).__name__}: {e}"})
+    results = []
+    for t in prob["tests"]:
+        ns = dict(base_ns)
+        try:
+            val = eval(t["code"], ns)
+            rep = repr(val)
+            if t["public"]:
+                passed = (rep == t["expected"])
+            else:
+                digest = hashlib.sha256((prob["id"] + "|" + rep).encode("utf-8")).hexdigest()
+                passed = (digest == t["sha256"])
+            results.append({"name": t["name"], "public": t["public"], "code": t["code"], "expected": t.get("expected", ""), "actual": rep, "passed": passed, "error": None})
+        except Exception as e:
+            results.append({"name": t["name"], "public": t["public"], "code": t["code"], "expected": t.get("expected", ""), "actual": None, "passed": False, "error": f"{type(e).__name__}: {e}"})
+    return json.dumps({"results": results})
+    `);
+    const statusEl = document.getElementById("py-status");
+    statusEl.textContent = "● Python sẵn sàng";
+    statusEl.classList.add("ready");
+    document.getElementById("btn-run").disabled = false;
+    document.getElementById("btn-submit").disabled = false;
+  } catch (err) {
+    document.getElementById("py-status").textContent = "Lỗi tải Pyodide";
+  }
+}
+
+async function evaluateCode(includeHidden) {
+  if (!pyodide) return;
+  saveStateNow();
+  const prob = PROBLEMS.find(p => p.id === state.currentId);
+  const userCode = document.getElementById("code-editor").value;
+  const resultsPane = document.getElementById("results-pane");
+  resultsPane.innerHTML = `<div style="color:var(--muted); font-size:13px;">⏳ Đang chạy kiểm thử...</div>`;
+  const tests = [
+    ...prob.public_tests.map(t => ({ ...t, public: true })),
+    ...(includeHidden ? prob.hidden_tests.map(t => ({ ...t, public: false })) : [])
+  ];
+  pyodide.globals.set("_u_code", userCode);
+  pyodide.globals.set("_p_json", JSON.stringify({ id: prob.id, allowed_imports: prob.allowed_imports, tests }));
+  const data = JSON.parse(await pyodide.runPythonAsync("grade_submission(_u_code, _p_json)"));
+  if (data.compile_error) {
+    resultsPane.innerHTML = `<div class="summary-banner summary-fail">❌ ${data.compile_error}</div>`;
+    return;
+  }
+  const res = data.results;
+  const passedCount = res.filter(r => r.passed).length;
+  let scoreNote = "";
+  if (includeHidden) {
+    const earned = Math.round((passedCount / res.length) * prob.points * 10) / 10;
+    if (earned > (state.scores[prob.id] || 0)) state.scores[prob.id] = earned;
+    saveStateNow();
+    renderSidebar();
+    scoreNote = ` · Điểm: ${earned}/${prob.points} (Tốt nhất: ${state.scores[prob.id]}/${prob.points})`;
+  }
+  let html = `<div class="summary-banner ${passedCount === res.length ? "summary-pass" : "summary-fail"}">
+    <span>${includeHidden ? "Nộp bài" : "Chạy thử"}: ${passedCount}/${res.length} test đạt${scoreNote}</span>
+  </div>`;
+  res.forEach(r => {
+    const detail = r.public
+      ? `>>> ${r.code}\nMong đợi: ${r.expected}\n` + (r.error ? `Lỗi: ${r.error}` : `Nhận được: ${r.actual}`)
+      : (r.passed ? "Test ẩn: Đạt (SHA-256)" : (r.error ? `Lỗi: ${r.error}` : "Test ẩn: Chưa khớp"));
+    html += `<div class="test-card ${r.passed ? "pass" : "fail"}">
+      <div class="test-title">${r.passed ? "✅" : "❌"} ${r.name} ${r.public ? "" : "(Ẩn)"}</div>
+      <div class="test-detail">${detail.replace(/</g, "&lt;")}</div>
+    </div>`;
+  });
+  resultsPane.innerHTML = html;
+}
+
+function exportProgress() {
+  saveStateNow();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+  a.download = "oop_progress.json";
+  a.click();
+}
+
+function importProgress(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      state = { ...state, ...JSON.parse(e.target.result) };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      selectProblem(state.currentId || PROBLEMS[0].id);
+      alert("Đã khôi phục tiến độ thành công!");
+    } catch (err) { alert("File không hợp lệ."); }
+  };
+  reader.readAsText(file);
+  event.target.value = "";
+}
+
+const editorEl = document.getElementById("code-editor");
+editorEl.addEventListener("input", () => { updateLineNumbers(); scheduleSave(); });
+editorEl.addEventListener("scroll", () => { document.getElementById("line-numbers").scrollTop = editorEl.scrollTop; });
+editorEl.addEventListener("keydown", (e) => {
+  if (e.ctrlKey && e.key === "Enter") { e.preventDefault(); evaluateCode(e.shiftKey); return; }
+  if (e.key === "Tab") {
+    e.preventDefault();
+    const s = editorEl.selectionStart, end = editorEl.selectionEnd;
+    editorEl.value = editorEl.value.substring(0, s) + "    " + editorEl.value.substring(end);
+    editorEl.selectionStart = editorEl.selectionEnd = s + 4;
+    updateLineNumbers(); scheduleSave();
+  }
+});
+
+loadState();
+selectProblem(state.currentId);
+setTimeout(initPyodideEngine, 200);
+</script>
+</body>
+</html>
