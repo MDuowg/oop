@@ -8,16 +8,48 @@
     :root {
       --primary: #1a6ed8;
       --primary-dark: #1456ab;
-      --bg: #f3f5f8;
+      --bg: #f1f5f9;
       --panel: #ffffff;
+      --panel-alt: #f8fafc;
       --border: #dfe3ea;
       --text: #1f2937;
-      --muted: #6b7280;
+      --muted: #64748b;
+      --code-bg: #f1f5f9;
+      --pre-bg: #f8fafc;
+      --active-item: #e0edff;
+      --hover-item: #f1f5f9;
       --success: #16a34a;
       --success-bg: #ecfdf5;
+      --success-border: #bbf7d0;
       --danger: #dc2626;
       --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
       --warn: #d97706;
+      --editor-bg: #ffffff;
+      --gutter-bg: #f8fafc;
+    }
+    [data-theme="dark"] {
+      --primary: #2563eb;
+      --primary-dark: #3b82f6;
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-alt: #162032;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --code-bg: #334155;
+      --pre-bg: #0f172a;
+      --active-item: #1e3a8a;
+      --hover-item: #273549;
+      --success: #22c55e;
+      --success-bg: #052e16;
+      --success-border: #166534;
+      --danger: #f87171;
+      --danger-bg: #450a0a;
+      --danger-border: #991b1b;
+      --warn: #fbbf24;
+      --editor-bg: #0f172a;
+      --gutter-bg: #162032;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -36,92 +68,167 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 18px;
+      padding: 0 16px;
       flex-shrink: 0;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.16);
+      gap: 10px;
     }
-    .nav-left { display: flex; align-items: center; gap: 14px; }
-    .nav-title { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+    .nav-left, .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-title { font-weight: 700; font-size: 15.5px; display: flex; align-items: center; gap: 8px; }
     .badge-pill {
       background: rgba(255,255,255,0.18);
-      padding: 4px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
+      white-space: nowrap;
     }
-    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .py-pill {
+      background: rgba(15, 23, 42, 0.32);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fde68a;
+      white-space: nowrap;
+    }
+    .py-pill.ready { color: #86efac; }
     .nav-btn {
-      background: rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.15);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.3);
-      padding: 5px 11px;
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 5px 10px;
       border-radius: 6px;
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
-    .nav-btn:hover { background: rgba(255,255,255,0.28); }
+    .nav-btn:hover { background: rgba(255,255,255,0.26); }
+    .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .workspace {
       display: grid;
-      grid-template-columns: 250px 1fr 1.15fr;
+      grid-template-columns: 265px 1fr 1.15fr;
       flex: 1;
       min-height: 0;
       background: var(--border);
       gap: 1px;
     }
-    .sidebar { background: var(--panel); overflow-y: auto; padding: 14px 10px; }
+    .sidebar {
+      background: var(--panel);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .sidebar-top {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+    .count-tag {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      color: var(--text);
+    }
+    .sidebar-list { flex: 1; overflow-y: auto; padding: 12px 10px; }
     .level-group { margin-bottom: 16px; }
     .level-header {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
-      padding: 0 10px 6px;
+      padding: 0 8px 6px;
     }
     .problem-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 10px;
+      padding: 8px 10px;
       border-radius: 8px;
       cursor: pointer;
       font-size: 13.5px;
       margin-bottom: 3px;
+      gap: 8px;
     }
-    .problem-item:hover { background: #f1f5f9; }
-    .problem-item.active { background: #e0edff; color: var(--primary-dark); font-weight: 600; }
+    .problem-item:hover { background: var(--hover-item); }
+    .problem-item.active { background: var(--active-item); color: var(--primary-dark); font-weight: 600; }
+    [data-theme="dark"] .problem-item.active { color: #93c5fd; }
     .prob-name { display: flex; align-items: center; gap: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .status-dot {
-      width: 16px; height: 16px; border-radius: 4px;
+      width: 16px; height: 16px; border-radius: 50%;
       display: inline-flex; align-items: center; justify-content: center;
-      font-size: 11px; font-weight: 700; flex-shrink: 0;
-      border: 1.5px solid #cbd5e1; color: transparent;
+      font-size: 10.5px; font-weight: 700; flex-shrink: 0;
+      border: 1.5px solid #94a3b8; color: transparent;
     }
     .status-dot.done { background: var(--success); border-color: var(--success); color: #fff; }
     .status-dot.partial { background: #fef3c7; border-color: var(--warn); color: var(--warn); }
-    .prob-pts { font-size: 12px; color: var(--muted); font-weight: 500; flex-shrink: 0; }
-    .statement-pane {
+    .prob-pts {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .statement-wrapper {
       background: var(--panel);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .statement-meta {
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel-alt);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .meta-tags { display: flex; align-items: center; gap: 8px; }
+    .meta-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--code-bg);
+      color: var(--text);
+      font-family: Consolas, Monaco, monospace;
+    }
+    .statement-pane {
+      flex: 1;
       overflow-y: auto;
-      padding: 22px 26px;
-      line-height: 1.62;
+      padding: 20px 24px 28px;
+      line-height: 1.65;
       font-size: 14.5px;
     }
-    .statement-pane h1 { font-size: 21px; margin-bottom: 6px; color: #111827; }
-    .statement-pane h2 { font-size: 16.5px; margin: 18px 0 8px; color: #111827; border-bottom: 1px solid #eef0f4; padding-bottom: 4px; }
+    .statement-pane h1 { font-size: 21px; margin-bottom: 6px; }
+    .statement-pane h2 { font-size: 16.5px; margin: 18px 0 8px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
     .statement-pane p { margin-bottom: 10px; }
     .statement-pane ul { margin: 6px 0 12px 22px; }
-    .statement-pane li { margin-bottom: 5px; }
+    .statement-pane li { margin-bottom: 6px; }
     .statement-pane code {
-      background: #f1f5f9;
+      background: var(--code-bg);
       padding: 2px 5px;
       border-radius: 4px;
       font-family: Consolas, Monaco, monospace;
       font-size: 13px;
     }
     .statement-pane pre {
-      background: #f8fafc;
+      background: var(--pre-bg);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 12px 14px;
@@ -131,54 +238,57 @@
     .statement-pane pre code { background: none; padding: 0; }
     .editor-pane { background: var(--panel); display: flex; flex-direction: column; min-height: 0; }
     .editor-toolbar {
-      padding: 10px 14px;
+      padding: 9px 14px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: #fafbfc;
+      background: var(--panel-alt);
       flex-wrap: wrap;
     }
-    .btn-group { display: flex; align-items: center; gap: 8px; }
+    .btn-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .btn {
       border: none;
       border-radius: 6px;
-      padding: 7px 13px;
-      font-size: 13px;
+      padding: 6px 12px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-run { background: var(--primary); color: #fff; }
     .btn-submit { background: #ea580c; color: #fff; }
-    .btn-reset { background: #e5e7eb; color: #374151; }
+    .btn-secondary {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--hover-item); }
     .save-status { font-size: 12px; color: var(--muted); }
-    .py-status { font-size: 12px; font-weight: 600; color: var(--warn); }
-    .py-status.ready { color: var(--success); }
     .code-wrapper {
       position: relative;
-      flex: 1.25;
+      flex: 1.3;
       display: flex;
-      min-height: 180px;
+      min-height: 200px;
       border-bottom: 1px solid var(--border);
-      background: #ffffff;
+      background: var(--editor-bg);
     }
     .line-numbers {
       width: 44px;
       padding: 12px 8px 12px 0;
       text-align: right;
-      background: #f8fafc;
-      color: #94a3b8;
+      background: var(--gutter-bg);
+      color: var(--muted);
       font-family: Consolas, Monaco, monospace;
       font-size: 13.5px;
       line-height: 1.5;
       user-select: none;
       overflow: hidden;
-      border-right: 1px solid #eef0f4;
+      border-right: 1px solid var(--border);
     }
     textarea#code-editor {
       flex: 1;
@@ -190,34 +300,43 @@
       font-size: 13.5px;
       line-height: 1.5;
       tab-size: 4;
-      color: #111827;
+      background: var(--editor-bg);
+      color: var(--text);
       white-space: pre;
       overflow: auto;
     }
-    .results-pane { flex: 1; overflow-y: auto; padding: 14px 16px; background: #f8fafc; }
+    .results-pane { flex: 1; overflow-y: auto; padding: 14px 16px; background: var(--panel-alt); }
     .summary-banner {
       padding: 10px 14px;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 14px;
-      margin-bottom: 12px;
+      font-size: 13.5px;
+      margin-bottom: 10px;
     }
-    .summary-pass { background: var(--success-bg); color: var(--success); border: 1px solid #bbf7d0; }
-    .summary-fail { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+    .summary-pass { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+    .summary-fail { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
     .test-card {
-      background: #fff;
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-left: 4px solid #cbd5e1;
+      border-left: 4px solid #94a3b8;
       border-radius: 6px;
-      padding: 9px 12px;
-      margin-bottom: 8px;
+      padding: 8px 12px;
+      margin-bottom: 7px;
       font-size: 13px;
     }
     .test-card.pass { border-left-color: var(--success); }
     .test-card.fail { border-left-color: var(--danger); }
-    .test-title { font-weight: 600; margin-bottom: 4px; }
-    .test-detail { font-family: Consolas, monospace; font-size: 12px; color: #4b5563; white-space: pre-wrap; word-break: break-word; }
-    @media (max-width: 960px) {
+    .test-title { font-weight: 600; margin-bottom: 3px; }
+    .test-detail { font-family: Consolas, monospace; font-size: 12px; color: var(--muted); white-space: pre-wrap; word-break: break-word; }
+    .kbd {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 11.5px;
+    }
+    @media (max-width: 980px) {
       body { height: auto; overflow: auto; }
       .workspace { grid-template-columns: 1fr; }
       .code-wrapper { min-height: 300px; }
@@ -228,29 +347,44 @@
   <header class="navbar">
     <div class="nav-left">
       <div class="nav-title">🐍 Luyện tập Python Hướng đối tượng</div>
-      <span class="badge-pill" id="total-score-badge">Điểm: 0 / 190</span>
-      <span class="badge-pill" id="solved-count-badge">Hoàn thành: 0 / 13</span>
+      <span class="badge-pill">Chế độ tự luyện · Offline</span>
     </div>
     <div class="nav-right">
-      <button class="nav-btn" onclick="exportProgress()">⬇ Xuất tiến độ</button>
-      <button class="nav-btn" onclick="document.getElementById('import-file').click()">⬆ Nhập tiến độ</button>
+      <span class="badge-pill" id="total-score-badge">Tổng điểm: 0 / 190 | 0/13 bài</span>
+      <span class="py-pill" id="py-status">⏳ Đang tải Python...</span>
+      <button class="nav-btn" onclick="exportProgress()" title="Tải file sao lưu tiến độ">⬇ Xuất tiến độ</button>
+      <button class="nav-btn" onclick="document.getElementById('import-file').click()" title="Nạp file tiến độ đã lưu">⬆ Nhập tiến độ</button>
       <input type="file" id="import-file" accept=".json" style="display:none" onchange="importProgress(event)" />
+      <button class="nav-btn" id="btn-self-check" onclick="runSelfCheck()" disabled title="Chạy kiểm tra toàn bộ 13 bộ test">🎯 Tự kiểm tra đề</button>
+      <button class="nav-btn" onclick="resetAllProgress()" title="Xóa toàn bộ điểm và nháp">Đặt lại</button>
     </div>
   </header>
 
   <main class="workspace">
-    <aside class="sidebar" id="sidebar"></aside>
-    <section class="statement-pane" id="statement-pane"></section>
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <span>DANH SÁCH BÀI TẬP</span>
+        <span class="count-tag">13 bài</span>
+      </div>
+      <div class="sidebar-list" id="sidebar-list"></div>
+    </aside>
+
+    <section class="statement-wrapper">
+      <div class="statement-meta" id="statement-meta"></div>
+      <div class="statement-pane" id="statement-pane"></div>
+    </section>
+
     <section class="editor-pane">
       <div class="editor-toolbar">
         <div class="btn-group">
           <button class="btn btn-run" id="btn-run" onclick="evaluateCode(false)" disabled>▶ Chạy thử</button>
           <button class="btn btn-submit" id="btn-submit" onclick="evaluateCode(true)" disabled>🚀 Nộp bài</button>
-          <button class="btn btn-reset" onclick="resetStarter()">Khôi phục code</button>
         </div>
-        <div style="display:flex; align-items:center; gap:12px;">
-          <span class="save-status" id="save-status">Tự động lưu nháp</span>
-          <span class="py-status" id="py-status">⏳ Đang tải Python...</span>
+        <div class="btn-group">
+          <span class="save-status" id="save-status">Sẵn sàng</span>
+          <button class="btn btn-secondary" onclick="resetStarter()">Khôi phục code</button>
+          <button class="btn btn-secondary" onclick="loadSampleSolution()">Lời giải mẫu</button>
+          <button class="btn btn-secondary" id="btn-theme" onclick="toggleDarkMode()" title="Đổi giao diện Sáng / Tối">🌙</button>
         </div>
       </div>
       <div class="code-wrapper">
@@ -258,8 +392,9 @@
         <textarea id="code-editor" spellcheck="false" placeholder="Nhập lời giải Python của bạn tại đây..."></textarea>
       </div>
       <div class="results-pane" id="results-pane">
-        <div style="color: var(--muted); font-size: 13px;">
-          Bấm <b>Chạy thử</b> (<code>Ctrl+Enter</code>) để kiểm tra các test công khai, hoặc <b>Nộp bài</b> (<code>Ctrl+Shift+Enter</code>) để chấm toàn bộ test công khai và test ẩn.
+        <div style="color: var(--muted); font-size: 13px; line-height: 1.6;">
+          Phím tắt: <span class="kbd">Ctrl+Enter</span> Chạy thử · <span class="kbd">Ctrl+Shift+Enter</span> Nộp bài · <span class="kbd">Tab</span> Thụt lề 4 dấu cách.<br>
+          Mọi thay đổi trong khung code đều được tự động lưu và giữ nguyên khi tải lại trang.
         </div>
       </div>
     </section>
@@ -337,6 +472,46 @@ class Fraction:
         """So sánh nhỏ hơn, để sorted() dùng được."""
         # TODO
         pass`,
+    solution: `def gcd(a, b):
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
+
+
+class Fraction:
+    def __init__(self, num, den):
+        if den == 0:
+            raise ValueError("Mẫu số không được bằng 0")
+        if den < 0:
+            num, den = -num, -den
+        if num == 0:
+            self.num = 0
+            self.den = 1
+        else:
+            g = gcd(num, den)
+            self.num = num // g
+            self.den = den // g
+
+    def __str__(self):
+        return str(self.num) if self.den == 1 else f"{self.num}/{self.den}"
+
+    def __add__(self, other):
+        return Fraction(self.num * other.den + other.num * self.den, self.den * other.den)
+
+    def __sub__(self, other):
+        return Fraction(self.num * other.den - other.num * self.den, self.den * other.den)
+
+    def __mul__(self, other):
+        return Fraction(self.num * other.num, self.den * other.den)
+
+    def __eq__(self, other):
+        if not isinstance(other, Fraction):
+            return NotImplemented
+        return self.num == other.num and self.den == other.den
+
+    def __lt__(self, other):
+        return self.num * other.den < other.num * self.den`,
     allowed_imports: [],
     public_tests: [
       { name: "cộng hai phân số", code: "str(Fraction(1, 2) + Fraction(1, 6))", expected: "'2/3'" },
@@ -385,7 +560,7 @@ class Fraction:
 ValueError
 \`\`\`
 
-Không được dùng import.`,
+**Gợi ý.** Toán tử \`%\` trong Python luôn cho kết quả không âm khi số chia dương (ví dụ \`-1 % 86400 == 86399\`), rất tiện để xử lý lùi thời gian qua nửa đêm. Không được dùng import.`,
     starter: `class Time:
     def __init__(self, h, m, s):
         """Lưu giờ, phút, giây; sai miền giá trị thì báo lỗi."""
@@ -426,6 +601,40 @@ Không được dùng import.`,
         """So sánh nhỏ hơn theo thời điểm."""
         # TODO
         pass`,
+    solution: `class Time:
+    def __init__(self, h, m, s):
+        if not (0 <= h < 24 and 0 <= m < 60 and 0 <= s < 60):
+            raise ValueError("Thời gian không hợp lệ")
+        self.h = h
+        self.m = m
+        self.s = s
+
+    def __str__(self):
+        return f"{self.h:02d}:{self.m:02d}:{self.s:02d}"
+
+    def to_seconds(self):
+        return self.h * 3600 + self.m * 60 + self.s
+
+    def add_seconds(self, n):
+        total = (self.to_seconds() + n) % 86400
+        h = total // 3600
+        m = (total % 3600) // 60
+        s = total % 60
+        return Time(h, m, s)
+
+    def __add__(self, n):
+        return self.add_seconds(n)
+
+    def __sub__(self, other):
+        return self.to_seconds() - other.to_seconds()
+
+    def __eq__(self, other):
+        if not isinstance(other, Time):
+            return NotImplemented
+        return self.to_seconds() == other.to_seconds()
+
+    def __lt__(self, other):
+        return self.to_seconds() < other.to_seconds()`,
     allowed_imports: [],
     public_tests: [
       { name: "in giờ có số 0 đầu", code: "str(Time(7, 5, 9))", expected: "'07:05:09'" },
@@ -452,13 +661,28 @@ Không được dùng import.`,
 
 *Level 1 · 10 điểm · Nộp file \`solution.py\`*
 
+**Bối cảnh.** Trong môn Đại số tuyến tính và Giải tích số, đa thức thường được lưu dưới dạng mảng hệ số từ bậc 0 trở lên để dễ nhân và tính đạo hàm. Bạn xây dựng lớp \`Polynomial\` hỗ trợ cộng, nhân và hiển thị chuẩn đại số.
+
 ## Yêu cầu
 
 - **Bước 1.** \`Polynomial(coeffs)\` nhận danh sách hệ số với bậc thấp đứng trước: \`[1, -1, 1]\` là \`x^2 - x + 1\`. Các số 0 thừa ở cuối bị bỏ đi. Danh sách rỗng hoặc toàn số 0 là đa thức 0.
-- **Bước 2.** \`degree()\` trả về bậc. Đa thức 0 quy ước có bậc 0.
-- **Bước 3.** \`evaluate(x)\` tính giá trị đa thức bằng sơ đồ Horner.
-- **Bước 4.** \`+\` và \`*\` trả về đa thức mới. \`==\` so sánh hệ số sau khi đã chuẩn hóa.
-- **Bước 5.** \`str(p)\` in đa thức: bậc cao viết trước, bỏ hệ số 0, hệ số 1 hoặc -1 không viết số (trừ hạng tử tự do), bậc 1 viết là \`x\`, dấu giữa là \`" + "\` hoặc \`" - "\`, hạng tử đầu âm viết \`-\` dính liền, đa thức 0 in \`"0"\`.
+- **Bước 2.** \`degree()\` trả về bậc của đa thức. Đa thức 0 quy ước có bậc 0.
+- **Bước 3.** \`evaluate(x)\` tính giá trị đa thức tại \`x\` bằng sơ đồ Horner.
+- **Bước 4.** \`+\` và \`*\` trả về đa thức mới. \`==\` so sánh hai đa thức sau khi đã chuẩn hóa hệ số.
+- **Bước 5.** \`str(p)\` in đa thức: bậc cao viết trước, bỏ hạng tử có hệ số 0, hệ số 1 hoặc -1 không viết số (trừ hạng tử tự do), bậc 1 viết là \`x\`, dấu giữa là \`" + "\` hoặc \`" - "\`, hạng tử đầu âm viết \`-\` dính liền, đa thức 0 in \`"0"\`.
+
+## Ví dụ chạy
+
+\`\`\`
+>>> str(Polynomial([1, -1, 1]))
+'x^2 - x + 1'
+>>> str(Polynomial([2, 0, 0, 3]))
+'3x^3 + 2'
+>>> Polynomial([1, 2, 3]).evaluate(2)
+17
+>>> str(Polynomial([-1, 1]) * Polynomial([1, 1]))
+'x^2 - 1'
+\`\`\`
 
 Không được dùng import.`,
     starter: `class Polynomial:
@@ -496,6 +720,62 @@ Không được dùng import.`,
         """Chuỗi dạng 'x^2 - x + 1', '3x^3 + 2', '-x', '5', '0'."""
         # TODO
         pass`,
+    solution: `class Polynomial:
+    def __init__(self, coeffs):
+        c = list(coeffs)
+        while c and c[-1] == 0:
+            c.pop()
+        self.coeffs = c
+
+    def degree(self):
+        return len(self.coeffs) - 1 if self.coeffs else 0
+
+    def evaluate(self, x):
+        res = 0
+        for c in reversed(self.coeffs):
+            res = res * x + c
+        return res
+
+    def __add__(self, other):
+        n = max(len(self.coeffs), len(other.coeffs))
+        res = [0] * n
+        for i, c in enumerate(self.coeffs):
+            res[i] += c
+        for i, c in enumerate(other.coeffs):
+            res[i] += c
+        return Polynomial(res)
+
+    def __mul__(self, other):
+        if not self.coeffs or not other.coeffs:
+            return Polynomial([])
+        res = [0] * (len(self.coeffs) + len(other.coeffs) - 1)
+        for i, a in enumerate(self.coeffs):
+            for j, b in enumerate(other.coeffs):
+                res[i + j] += a * b
+        return Polynomial(res)
+
+    def __eq__(self, other):
+        if not isinstance(other, Polynomial):
+            return NotImplemented
+        return self.coeffs == other.coeffs
+
+    def __str__(self):
+        if not self.coeffs:
+            return "0"
+        parts = []
+        for i in range(len(self.coeffs) - 1, -1, -1):
+            c = self.coeffs[i]
+            if c == 0:
+                continue
+            abs_c = abs(c)
+            var_part = "" if i == 0 else ("x" if i == 1 else f"x^{i}")
+            coef_part = str(abs_c) if (i == 0 or abs_c != 1) else ""
+            term = coef_part + var_part
+            if not parts:
+                parts.append(("-" if c < 0 else "") + term)
+            else:
+                parts.append((" - " if c < 0 else " + ") + term)
+        return "".join(parts)`,
     allowed_imports: [],
     public_tests: [
       { name: "in đa thức bậc 2", code: "str(Polynomial([1, -1, 1]))", expected: "'x^2 - x + 1'" },
@@ -522,6 +802,8 @@ Không được dùng import.`,
 
 *Level 1 · 10 điểm · Nộp file \`solution.py\`*
 
+**Bối cảnh.** Bạn đang làm trình quản lý danh sách phát nhạc cá nhân: cần tránh thêm trùng bài hát, tính tổng thời lượng để căn giờ học bài, lọc bài theo ca sĩ và sắp xếp lại thứ tự phát.
+
 ## Yêu cầu
 
 - **Bước 1.** \`Song(title, artist, seconds)\`. \`str(song)\` trả về dạng \`"title - artist (m:ss)"\`, giây luôn có 2 chữ số.
@@ -529,7 +811,17 @@ Không được dùng import.`,
 - **Bước 3.** \`remove(title)\` xóa bài đầu tiên có \`title\` đó và trả về \`True\` (không thấy trả \`False\`). \`len(playlist)\` cho số bài.
 - **Bước 4.** \`total_duration()\` trả về tổng thời lượng dạng \`"m:ss"\`, từ 1 giờ trở lên dạng \`"h:mm:ss"\`.
 - **Bước 5.** \`longest()\` trả về bài dài nhất (bằng nhau lấy bài thêm trước, rỗng trả \`None\`).
-- **Bước 6.** \`songs_by(artist)\` trả về danh sách \`title\` của nghệ sĩ đó theo thứ tự thêm. \`move_up(title)\` đổi chỗ bài đó với bài ngay trước nó (đã ở đầu thì không làm gì).
+- **Bước 6.** \`songs_by(artist)\` trả về danh sách \`title\` của nghệ sĩ đó theo thứ tự thêm. \`move_up(title)\` đổi chỗ bài đầu tiên có \`title\` đó với bài ngay trước nó (đã ở đầu hoặc không thấy thì không làm gì).
+
+## Ví dụ chạy
+
+\`\`\`
+>>> str(Song('Hà Nội', 'Vũ', 185))
+'Hà Nội - Vũ (3:05)'
+>>> p = Playlist('chill')
+>>> p.add(Song('A', 'X', 200)), p.add(Song('B', 'Y', 100)), p.total_duration()
+(True, True, '5:00')
+\`\`\`
 
 Không được dùng import.`,
     starter: `class Song:
@@ -584,6 +876,64 @@ class Playlist:
         """Đổi chỗ bài này với bài ngay trước; đã ở đầu thì không làm gì."""
         # TODO
         pass`,
+    solution: `class Song:
+    def __init__(self, title, artist, seconds):
+        self.title = title
+        self.artist = artist
+        self.seconds = seconds
+
+    def __str__(self):
+        return f"{self.title} - {self.artist} ({self.seconds // 60}:{self.seconds % 60:02d})"
+
+
+class Playlist:
+    def __init__(self, name):
+        self.name = name
+        self.songs = []
+
+    def add(self, song):
+        if any(s.title == song.title and s.artist == song.artist for s in self.songs):
+            return False
+        self.songs.append(song)
+        return True
+
+    def remove(self, title):
+        for i, s in enumerate(self.songs):
+            if s.title == title:
+                self.songs.pop(i)
+                return True
+        return False
+
+    def __len__(self):
+        return len(self.songs)
+
+    def total_duration(self):
+        tot = sum(s.seconds for s in self.songs)
+        if tot >= 3600:
+            h = tot // 3600
+            m = (tot % 3600) // 60
+            s = tot % 60
+            return f"{h}:{m:02d}:{s:02d}"
+        return f"{tot // 60}:{tot % 60:02d}"
+
+    def longest(self):
+        if not self.songs:
+            return None
+        best = self.songs[0]
+        for s in self.songs[1:]:
+            if s.seconds > best.seconds:
+                best = s
+        return best
+
+    def songs_by(self, artist):
+        return [s.title for s in self.songs if s.artist == artist]
+
+    def move_up(self, title):
+        for i, s in enumerate(self.songs):
+            if s.title == title:
+                if i > 0:
+                    self.songs[i - 1], self.songs[i] = self.songs[i], self.songs[i - 1]
+                return`,
     allowed_imports: [],
     public_tests: [
       { name: "in bài hát", code: "str(Song('Hà Nội', 'Vũ', 185))", expected: "'Hà Nội - Vũ (3:05)'" },
@@ -610,13 +960,28 @@ class Playlist:
 
 *Level 1 · 10 điểm · Nộp file \`solution.py\`*
 
+**Bối cảnh.** Bạn lập trình một trò chơi nuôi thú ảo (Tamagotchi) với ba chỉ số sinh tồn luôn nằm trong đoạn \`[0, 100]\` và các hành động tương tác làm thay đổi trạng thái theo thời gian.
+
 ## Yêu cầu
 
-- **Bước 1.** \`Pet(name)\` có \`hunger\`, \`happiness\`, \`energy\` đều bằng 50.
-- **Bước 2.** Mọi chỉ số luôn kẹp trong \`[0, 100]\` bằng hàm \`clamp(x)\`.
-- **Bước 3.** \`feed()\`: \`hunger\` -30, \`energy\` +5. \`play()\`: nếu \`energy < 20\` trả \`False\` và không đổi gì; ngược lại \`happiness\` +20, \`energy\` -15, \`hunger\` +10, trả \`True\`. \`sleep()\`: \`energy\` +40, \`hunger\` +10. \`tick()\`: \`hunger\` +5, \`happiness\` -5, \`energy\` -5.
-- **Bước 4.** \`status()\`: \`"ốm"\` nếu \`hunger >= 80\` hoặc \`energy <= 10\`; ngược lại \`"buồn"\` nếu \`happiness < 30\`; còn lại \`"ổn"\`.
-- **Bước 5.** \`str(pet)\` trả về \`"Miu | đói 50 | vui 50 | sức 50 | ổn"\`.
+- **Bước 1.** \`Pet(name)\` khởi tạo thú với \`hunger\`, \`happiness\`, \`energy\` đều bằng 50.
+- **Bước 2.** Mọi chỉ số luôn được kẹp trong \`[0, 100]\` bằng hàm \`clamp(x)\`.
+- **Bước 3.**
+  - \`feed()\`: \`hunger\` -30, \`energy\` +5.
+  - \`play()\`: nếu \`energy < 20\` trả \`False\` và không đổi gì; ngược lại \`happiness\` +20, \`energy\` -15, \`hunger\` +10, trả \`True\`.
+  - \`sleep()\`: \`energy\` +40, \`hunger\` +10.
+  - \`tick()\`: \`hunger\` +5, \`happiness\` -5, \`energy\` -5.
+- **Bước 4.** \`status()\`: trả về \`"ốm"\` nếu \`hunger >= 80\` hoặc \`energy <= 10\`; ngược lại \`"buồn"\` nếu \`happiness < 30\`; còn lại \`"ổn"\`.
+- **Bước 5.** \`str(pet)\` trả về dạng \`"Miu | đói 50 | vui 50 | sức 50 | ổn"\`.
+
+## Ví dụ chạy
+
+\`\`\`
+>>> str(Pet('Miu'))
+'Miu | đói 50 | vui 50 | sức 50 | ổn'
+>>> p = Pet('Miu'); p.play(), str(p)
+(True, 'Miu | đói 60 | vui 70 | sức 35 | ổn')
+\`\`\`
 
 Không được dùng import.`,
     starter: `def clamp(x):
@@ -660,6 +1025,47 @@ class Pet:
         """Trả về 'Tên | đói ... | vui ... | sức ... | trạng thái'."""
         # TODO
         pass`,
+    solution: `def clamp(x):
+    return max(0, min(100, x))
+
+
+class Pet:
+    def __init__(self, name):
+        self.name = name
+        self.hunger = 50
+        self.happiness = 50
+        self.energy = 50
+
+    def feed(self):
+        self.hunger = clamp(self.hunger - 30)
+        self.energy = clamp(self.energy + 5)
+
+    def play(self):
+        if self.energy < 20:
+            return False
+        self.happiness = clamp(self.happiness + 20)
+        self.energy = clamp(self.energy - 15)
+        self.hunger = clamp(self.hunger + 10)
+        return True
+
+    def sleep(self):
+        self.energy = clamp(self.energy + 40)
+        self.hunger = clamp(self.hunger + 10)
+
+    def tick(self):
+        self.hunger = clamp(self.hunger + 5)
+        self.happiness = clamp(self.happiness - 5)
+        self.energy = clamp(self.energy - 5)
+
+    def status(self):
+        if self.hunger >= 80 or self.energy <= 10:
+            return "ốm"
+        if self.happiness < 30:
+            return "buồn"
+        return "ổn"
+
+    def __str__(self):
+        return f"{self.name} | đói {self.hunger} | vui {self.happiness} | sức {self.energy} | {self.status()}"`,
     allowed_imports: [],
     public_tests: [
       { name: "trạng thái ban đầu", code: "str(Pet('Miu'))", expected: "'Miu | đói 50 | vui 50 | sức 50 | ổn'" },
@@ -685,13 +1091,24 @@ class Pet:
 
 *Level 2 · 15 điểm · Nộp file \`solution.py\`*
 
+**Bối cảnh.** Một ứng dụng vẽ kỹ thuật cần quản lý đa dạng các hình phẳng (tròn, chữ nhật, tam giác), tính tổng diện tích và sắp xếp chúng theo kích thước bằng giao diện đa hình thống nhất.
+
 ## Yêu cầu
 
 - **Bước 1.** Đặt hằng số \`PI = 3.14159\` ở đầu file.
-- **Bước 2.** \`Shape\` là lớp trừu tượng (\`ABC\`) với \`area()\` và \`perimeter()\`. Cài sẵn \`__lt__\` theo diện tích và \`__str__\` dạng \`"Circle(area=3.14, perimeter=6.28)"\` (dùng \`round(val, 2)\`).
+- **Bước 2.** \`Shape\` là lớp trừu tượng (\`ABC\`) với hai phương thức trừu tượng \`area()\` và \`perimeter()\`. Cài sẵn \`__lt__\` theo diện tích và \`__str__\` dạng \`"Circle(area=3.14, perimeter=6.28)"\` (dùng \`round(val, 2)\`).
 - **Bước 3.** \`Circle(r)\`, \`Rectangle(w, h)\`: kích thước \`<= 0\` thì \`raise ValueError\`.
-- **Bước 4.** \`Triangle(a, b, c)\`: vi phạm bất đẳng thức tam giác thì \`raise ValueError\`. Diện tích tính bằng công thức Heron (\`** 0.5\`).
-- **Bước 5.** Hàm ngoài lớp \`total_area(shapes)\` trả về tổng diện tích làm tròn 2 chữ số (rỗng trả \`0\`).
+- **Bước 4.** \`Triangle(a, b, c)\`: cạnh \`<= 0\` hoặc vi phạm bất đẳng thức tam giác thì \`raise ValueError\`. Diện tích tính bằng công thức Heron (\`** 0.5\`).
+- **Bước 5.** Hàm ngoài lớp \`total_area(shapes)\` trả về tổng diện tích làm tròn 2 chữ số (danh sách rỗng trả \`0\`).
+
+## Ví dụ chạy
+
+\`\`\`
+>>> str(Circle(1))
+'Circle(area=3.14, perimeter=6.28)'
+>>> total_area([Circle(1), Rectangle(2, 3)])
+9.14
+\`\`\`
 
 Chỉ được dùng \`from abc import ABC, abstractmethod\`.`,
     starter: `from abc import ABC, abstractmethod
@@ -767,6 +1184,72 @@ def total_area(shapes):
     """Tổng diện tích của danh sách hình, làm tròn 2 chữ số."""
     # TODO
     pass`,
+    solution: `from abc import ABC, abstractmethod
+
+PI = 3.14159
+
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+    @abstractmethod
+    def perimeter(self):
+        pass
+
+    def __lt__(self, other):
+        return self.area() < other.area()
+
+    def __str__(self):
+        return f"{type(self).__name__}(area={round(self.area(), 2)}, perimeter={round(self.perimeter(), 2)})"
+
+
+class Circle(Shape):
+    def __init__(self, r):
+        if r <= 0:
+            raise ValueError("Bán kính phải dương")
+        self.r = r
+
+    def area(self):
+        return PI * self.r * self.r
+
+    def perimeter(self):
+        return 2 * PI * self.r
+
+
+class Rectangle(Shape):
+    def __init__(self, w, h):
+        if w <= 0 or h <= 0:
+            raise ValueError("Cạnh phải dương")
+        self.w = w
+        self.h = h
+
+    def area(self):
+        return self.w * self.h
+
+    def perimeter(self):
+        return 2 * (self.w + self.h)
+
+
+class Triangle(Shape):
+    def __init__(self, a, b, c):
+        if a <= 0 or b <= 0 or c <= 0 or a + b <= c or a + c <= b or b + c <= a:
+            raise ValueError("Tam giác không hợp lệ")
+        self.a = a
+        self.b = b
+        self.c = c
+
+    def perimeter(self):
+        return self.a + self.b + self.c
+
+    def area(self):
+        s = self.perimeter() / 2
+        return (s * (s - self.a) * (s - self.b) * (s - self.c)) ** 0.5
+
+
+def total_area(shapes):
+    return round(sum(s.area() for s in shapes), 2) if shapes else 0`,
     allowed_imports: ["abc"],
     public_tests: [
       { name: "in hình tròn", code: "str(Circle(1))", expected: "'Circle(area=3.14, perimeter=6.28)'" },
@@ -793,12 +1276,27 @@ def total_area(shapes):
 
 *Level 2 · 15 điểm · Nộp file \`solution.py\`*
 
+**Bối cảnh.** Ban quản lý vườn thú cần theo dõi tổng số cá thể được tạo ra qua biến lớp dùng chung, đồng thời thống kê số lượng từng loài và tổng số chân trong chuồng nuôi.
+
 ## Yêu cầu
 
-- **Bước 1.** \`Animal(name)\` lưu tên, tăng \`Animal.count\` thêm 1 (dùng chung mọi loài). \`speak()\` trả về \`"..."\`.
+- **Bước 1.** \`Animal(name)\` lưu \`name\`, tăng \`Animal.count\` thêm 1 (dùng chung mọi loài). \`speak()\` trả về \`"..."\`.
 - **Bước 2.** \`Dog\` (4 chân, \`"Gâu"\`), \`Cat\` (4 chân, \`"Meo"\`), \`Duck\` (2 chân, \`"Quạc"\`).
-- **Bước 3.** \`str(animal)\` trả về \`"Dog Lu: Gâu"\`.
-- **Bước 4.** \`Zoo\`: \`add(animal)\` (trùng tên trả \`False\`, thành công trả \`True\`), \`total_legs()\`, \`count_by_species()\`, \`chorus()\`.
+- **Bước 3.** \`str(animal)\` trả về dạng \`"Dog Lu: Gâu"\`.
+- **Bước 4.** \`Zoo\`:
+  - \`add(animal)\`: trùng \`name\` trả \`False\`, thành công trả \`True\`.
+  - \`total_legs()\`: tổng số chân của các con vật trong vườn thú.
+  - \`count_by_species()\`: trả về \`dict\` đếm số con theo tên lớp (ví dụ \`{'Dog': 2, 'Duck': 1}\`).
+  - \`chorus()\`: nối tiếng kêu của tất cả con vật theo thứ tự thêm, cách nhau bởi dấu cách.
+
+## Ví dụ chạy
+
+\`\`\`
+>>> str(Dog('Lu'))
+'Dog Lu: Gâu'
+>>> z = Zoo(); z.add(Dog('Lu')); z.add(Duck('Donald')); z.chorus()
+'Gâu Quạc'
+\`\`\`
 
 Không được dùng import.`,
     starter: `class Animal:
@@ -862,6 +1360,64 @@ class Zoo:
     def chorus(self):
         # TODO
         pass`,
+    solution: `class Animal:
+    count = 0
+    legs = 0
+
+    def __init__(self, name):
+        self.name = name
+        Animal.count += 1
+
+    def speak(self):
+        return "..."
+
+    def __str__(self):
+        return f"{type(self).__name__} {self.name}: {self.speak()}"
+
+
+class Dog(Animal):
+    legs = 4
+
+    def speak(self):
+        return "Gâu"
+
+
+class Cat(Animal):
+    legs = 4
+
+    def speak(self):
+        return "Meo"
+
+
+class Duck(Animal):
+    legs = 2
+
+    def speak(self):
+        return "Quạc"
+
+
+class Zoo:
+    def __init__(self):
+        self.animals = []
+
+    def add(self, animal):
+        if any(a.name == animal.name for a in self.animals):
+            return False
+        self.animals.append(animal)
+        return True
+
+    def total_legs(self):
+        return sum(a.legs for a in self.animals)
+
+    def count_by_species(self):
+        res = {}
+        for a in self.animals:
+            sp = type(a).__name__
+            res[sp] = res.get(sp, 0) + 1
+        return res
+
+    def chorus(self):
+        return " ".join(a.speak() for a in self.animals)`,
     allowed_imports: [],
     public_tests: [
       { name: "in chó", code: "str(Dog('Lu'))", expected: "'Dog Lu: Gâu'" },
@@ -888,11 +1444,29 @@ class Zoo:
 
 *Level 2 · 15 điểm · Nộp file \`solution.py\`*
 
+**Bối cảnh.** Phòng kế toán cần tính lương cuối tháng cho ba nhóm nhân sự (toàn thời gian, bán thời gian, thực tập sinh) với công thức riêng cho từng nhóm và lập bảng xếp hạng thu nhập.
+
 ## Yêu cầu
 
-- **Bước 1.** \`Employee(name)\` có \`salary()\` báo \`NotImplementedError\`.
-- **Bước 2.** \`FullTime(name, base, hourly, overtime_hours=0)\`: \`round(base + overtime_hours * hourly * 1.5)\`. \`PartTime(name, hours, rate)\`: \`round(hours * rate)\`. \`Intern(name, stipend=3_000_000)\`: \`round(stipend)\`.
-- **Bước 3.** \`Payroll\`: \`add(emp)\`, \`total()\`, \`ranking()\` (lương giảm dần, bằng nhau tên tăng dần), \`highest_paid()\` (rỗng trả \`None\`).
+- **Bước 1.** \`Employee(name)\` lưu \`name\`, phương thức \`salary()\` báo \`NotImplementedError\`.
+- **Bước 2.**
+  - \`FullTime(name, base, hourly, overtime_hours=0)\`: \`round(base + overtime_hours * hourly * 1.5)\`.
+  - \`PartTime(name, hours, rate)\`: \`round(hours * rate)\`.
+  - \`Intern(name, stipend=3_000_000)\`: \`round(stipend)\`.
+- **Bước 3.** \`Payroll\`:
+  - \`add(emp)\`: thêm nhân viên vào bảng.
+  - \`total()\`: tổng quỹ lương.
+  - \`ranking()\`: trả về danh sách \`name\` theo lương giảm dần, bằng nhau thì \`name\` tăng dần.
+  - \`highest_paid()\`: trả về \`name\` người lương cao nhất (bằng nhau lấy người đứng đầu bảng xếp hạng, rỗng trả \`None\`).
+
+## Ví dụ chạy
+
+\`\`\`
+>>> FullTime('An', 10_000_000, 50_000, 4).salary()
+10300000
+>>> Intern('Cường').salary()
+3000000
+\`\`\`
 
 Không được dùng import.`,
     starter: `class Employee:
@@ -955,6 +1529,62 @@ class Payroll:
     def highest_paid(self):
         # TODO
         pass`,
+    solution: `class Employee:
+    def __init__(self, name):
+        self.name = name
+
+    def salary(self):
+        raise NotImplementedError
+
+
+class FullTime(Employee):
+    def __init__(self, name, base, hourly, overtime_hours=0):
+        super().__init__(name)
+        self.base = base
+        self.hourly = hourly
+        self.overtime_hours = overtime_hours
+
+    def salary(self):
+        return round(self.base + self.overtime_hours * self.hourly * 1.5)
+
+
+class PartTime(Employee):
+    def __init__(self, name, hours, rate):
+        super().__init__(name)
+        self.hours = hours
+        self.rate = rate
+
+    def salary(self):
+        return round(self.hours * self.rate)
+
+
+class Intern(Employee):
+    def __init__(self, name, stipend=3_000_000):
+        super().__init__(name)
+        self.stipend = stipend
+
+    def salary(self):
+        return round(self.stipend)
+
+
+class Payroll:
+    def __init__(self):
+        self.employees = []
+
+    def add(self, emp):
+        self.employees.append(emp)
+
+    def total(self):
+        return sum(e.salary() for e in self.employees)
+
+    def ranking(self):
+        ordered = sorted(self.employees, key=lambda e: (-e.salary(), e.name))
+        return [e.name for e in ordered]
+
+    def highest_paid(self):
+        if not self.employees:
+            return None
+        return self.ranking()[0]`,
     allowed_imports: [],
     public_tests: [
       { name: "toàn thời gian có tăng ca", code: "FullTime('An', 10_000_000, 50_000, 4).salary()", expected: "10300000" },
@@ -981,12 +1611,26 @@ class Payroll:
 
 *Level 2 · 15 điểm · Nộp file \`solution.py\`*
 
+**Bối cảnh.** Bãi giữ xe thông minh tính phí theo giờ đầu, các giờ tiếp theo và phụ thu qua đêm tùy loại phương tiện, đồng thời kiểm soát sức chứa bãi và doanh thu.
+
 ## Yêu cầu
 
-- **Bước 1.** \`Vehicle(plate)\` có biến lớp \`first_rate\`, \`next_rate\`, \`overnight_fee\`.
-- **Bước 2.** \`fee(minutes, overnight=False)\`: làm tròn lên theo giờ (0 phút tính 1 giờ, \`minutes < 0\` báo \`ValueError\`).
+- **Bước 1.** \`Vehicle(plate)\` có các biến lớp \`first_rate\`, \`next_rate\`, \`overnight_fee\`.
+- **Bước 2.** \`fee(minutes, overnight=False)\`: làm tròn lên theo giờ (0 phút vẫn tính 1 giờ; \`minutes < 0\` báo \`ValueError\`). Giờ đầu tính \`first_rate\`, mỗi giờ tiếp theo tính \`next_rate\`, cộng thêm \`overnight_fee\` nếu \`overnight=True\`.
 - **Bước 3.** \`Bicycle\` (2000, 1000, 5000), \`Motorbike\` (5000, 3000, 10000), \`Car\` (25000, 15000, 50000).
-- **Bước 4.** \`ParkingLot(capacity)\`: \`check_in(vehicle, minute)\`, \`check_out(plate, minute, overnight=False)\`, \`revenue()\`.
+- **Bước 4.** \`ParkingLot(capacity)\`:
+  - \`check_in(vehicle, minute)\`: nếu bãi đầy hoặc trùng biển số đang gửi thì trả \`False\`, ngược lại lưu lại và trả \`True\`.
+  - \`check_out(plate, minute, overnight=False)\`: nếu không có xe trong bãi hoặc \`minute\` nhỏ hơn giờ vào thì báo \`ValueError\`; ngược lại thu phí, cộng doanh thu và trả về tiền phí.
+  - \`revenue()\`: tổng doanh thu đã thu.
+
+## Ví dụ chạy
+
+\`\`\`
+>>> Car('C1').fee(61)
+40000
+>>> Motorbike('M1').fee(150, True)
+21000
+\`\`\`
 
 Không được dùng import.`,
     starter: `class Vehicle:
@@ -1037,6 +1681,67 @@ class ParkingLot:
     def revenue(self):
         # TODO
         pass`,
+    solution: `class Vehicle:
+    first_rate = 0
+    next_rate = 0
+    overnight_fee = 0
+
+    def __init__(self, plate):
+        self.plate = plate
+
+    def fee(self, minutes, overnight=False):
+        if minutes < 0:
+            raise ValueError("Số phút không được âm")
+        hours = 1 if minutes == 0 else (minutes + 59) // 60
+        total = self.first_rate + max(0, hours - 1) * self.next_rate
+        if overnight:
+            total += self.overnight_fee
+        return total
+
+
+class Bicycle(Vehicle):
+    first_rate = 2000
+    next_rate = 1000
+    overnight_fee = 5000
+
+
+class Motorbike(Vehicle):
+    first_rate = 5000
+    next_rate = 3000
+    overnight_fee = 10000
+
+
+class Car(Vehicle):
+    first_rate = 25000
+    next_rate = 15000
+    overnight_fee = 50000
+
+
+class ParkingLot:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.parked = {}
+        self._revenue = 0
+
+    def check_in(self, vehicle, minute):
+        if len(self.parked) >= self.capacity or vehicle.plate in self.parked:
+            return False
+        self.parked[vehicle.plate] = (vehicle, minute)
+        return True
+
+    def check_out(self, plate, minute, overnight=False):
+        if plate not in self.parked:
+            raise ValueError("Xe không có trong bãi")
+        vehicle, in_min = self.parked[plate]
+        if minute < in_min:
+            raise ValueError("Thời gian ra không hợp lệ")
+        del self.parked[plate]
+        cost = vehicle.fee(minute - in_min, overnight)
+        self._revenue += cost
+        return cost
+
+    def revenue(self):
+        return self._revenue`,
     allowed_imports: [],
     public_tests: [
       { name: "xe đạp 1 giờ", code: "Bicycle('X1').fee(60)", expected: "2000" },
@@ -1065,12 +1770,28 @@ class ParkingLot:
 
 *Level 3 · 20 điểm · Nộp file \`solution.py\`*
 
+**Bối cảnh.** Hệ thống đào tạo tín chỉ đại học quy đổi điểm hệ 10 sang điểm chữ và thang điểm 4, đồng thời tính GPA có trọng số theo số tín chỉ và giữ điểm cao nhất khi sinh viên học cải thiện.
+
 ## Yêu cầu
 
-- **Bước 1.** \`Course(code, name, credits)\`: tín chỉ phải nguyên dương, sai báo \`ValueError\`.
-- **Bước 2.** \`Transcript(student_name)\`: \`add_result(course, score10)\` với \`score10\` trong \`[0, 10]\`; học lại giữ điểm cao nhất.
-- **Bước 3.** Thang điểm: \`>=9.5\` A+ (4.0), \`>=8.5\` A (4.0), \`>=8.0\` B+ (3.5), \`>=7.0\` B (3.0), \`>=6.5\` C+ (2.5), \`>=5.5\` C (2.0), \`>=5.0\` D+ (1.5), \`>=4.0\` D (1.0), \`<4.0\` F (0.0).
-- **Bước 4.** \`letter(code)\`, \`point4(code)\`, \`gpa()\` (làm tròn 2 chữ số), \`total_credits()\` (không tính F), \`failed_courses()\` (tăng dần).
+- **Bước 1.** \`Course(code, name, credits)\`: \`credits\` phải là số nguyên dương, sai báo \`ValueError\`.
+- **Bước 2.** \`Transcript(student_name)\`: \`add_result(course, score10)\` với \`score10\` trong \`[0, 10]\` (ngoài khoảng báo \`ValueError\`); nếu học lại cùng mã môn thì giữ điểm cao nhất.
+- **Bước 3.** Thang quy đổi: \`>=9.5\` A+ (4.0), \`>=8.5\` A (4.0), \`>=8.0\` B+ (3.5), \`>=7.0\` B (3.0), \`>=6.5\` C+ (2.5), \`>=5.5\` C (2.0), \`>=5.0\` D+ (1.5), \`>=4.0\` D (1.0), \`<4.0\` F (0.0).
+- **Bước 4.**
+  - \`letter(code)\`, \`point4(code)\`: trả về điểm chữ / điểm hệ 4 của mã môn (chưa học báo \`ValueError\`).
+  - \`gpa()\`: trung bình cộng có trọng số tín chỉ hệ 4 làm tròn 2 chữ số (bảng rỗng trả \`0.0\`).
+  - \`total_credits()\`: tổng số tín chỉ các môn đạt (không tính môn điểm F).
+  - \`failed_courses()\`: danh sách mã môn bị điểm F sắp xếp tăng dần.
+
+## Ví dụ chạy
+
+\`\`\`
+>>> t = Transcript('An')
+>>> t.add_result(Course('IT1110', 'Tin học', 3), 9.0)
+>>> t.add_result(Course('MI1111', 'Giải tích', 4), 6.0)
+>>> t.gpa()
+2.86
+\`\`\`
 
 Không được dùng import.`,
     starter: `class Course:
@@ -1107,6 +1828,67 @@ class Transcript:
     def failed_courses(self):
         # TODO
         pass`,
+    solution: `class Course:
+    def __init__(self, code, name, credits):
+        if not isinstance(credits, int) or isinstance(credits, bool) or credits <= 0:
+            raise ValueError("Số tín chỉ phải nguyên dương")
+        self.code = code
+        self.name = name
+        self.credits = credits
+
+
+class Transcript:
+    def __init__(self, student_name):
+        self.student_name = student_name
+        self.records = {}
+
+    def add_result(self, course, score10):
+        if score10 < 0 or score10 > 10:
+            raise ValueError("Điểm phải nằm trong [0, 10]")
+        if course.code not in self.records or score10 > self.records[course.code][1]:
+            self.records[course.code] = (course, score10)
+
+    def _grade(self, score10):
+        if score10 >= 9.5:
+            return ("A+", 4.0)
+        if score10 >= 8.5:
+            return ("A", 4.0)
+        if score10 >= 8.0:
+            return ("B+", 3.5)
+        if score10 >= 7.0:
+            return ("B", 3.0)
+        if score10 >= 6.5:
+            return ("C+", 2.5)
+        if score10 >= 5.5:
+            return ("C", 2.0)
+        if score10 >= 5.0:
+            return ("D+", 1.5)
+        if score10 >= 4.0:
+            return ("D", 1.0)
+        return ("F", 0.0)
+
+    def letter(self, code):
+        if code not in self.records:
+            raise ValueError("Chưa có kết quả môn này")
+        return self._grade(self.records[code][1])[0]
+
+    def point4(self, code):
+        if code not in self.records:
+            raise ValueError("Chưa có kết quả môn này")
+        return self._grade(self.records[code][1])[1]
+
+    def gpa(self):
+        if not self.records:
+            return 0.0
+        tot_pts = sum(c.credits * self._grade(s)[1] for c, s in self.records.values())
+        tot_cred = sum(c.credits for c, _ in self.records.values())
+        return round(tot_pts / tot_cred, 2)
+
+    def total_credits(self):
+        return sum(c.credits for c, s in self.records.values() if self._grade(s)[0] != "F")
+
+    def failed_courses(self):
+        return sorted(code for code, (_, s) in self.records.items() if self._grade(s)[0] == "F")`,
     allowed_imports: [],
     public_tests: [
       { name: "điểm chữ 9.0", code: "(lambda t: (t.add_result(Course('IT1110', 'Tin học', 3), 9.0) or t.letter('IT1110')))(Transcript('An'))", expected: "'A'" },
@@ -1134,11 +1916,32 @@ class Transcript:
 
 *Level 3 · 20 điểm · Nộp file \`solution.py\`*
 
+**Bối cảnh.** Phần mềm quản lý thư viện cần kiểm soát số bản sách còn trong kho, giới hạn số đầu sách mỗi bạn đọc được mượn, tự động tính tiền phạt trễ hạn và khóa quyền mượn khi bạn đọc còn nợ phạt.
+
 ## Yêu cầu
 
-- **Bước 1.** \`FINE_PER_DAY = 5000\`, \`LOAN_DAYS = 14\`, \`MAX_LOANS = 3\`.
+- **Bước 1.** Hằng số \`FINE_PER_DAY = 5000\`, \`LOAN_DAYS = 14\`, \`MAX_LOANS = 3\`.
 - **Bước 2.** \`Book(isbn, title, copies=1)\`, \`Member(member_id, name, limit=3)\`.
-- **Bước 3.** \`Library\`: \`add_book(book)\`, \`add_member(member)\`, \`available(isbn)\`, \`borrow(member_id, isbn, day)\`, \`return_book(member_id, isbn, day)\`, \`pay(member_id, amount)\`, \`fines_of(member_id)\`, \`borrowed_by(member_id)\`.
+- **Bước 3.** \`Library\`:
+  - \`add_book(book)\`: thêm sách (trùng \`isbn\` thì cộng dồn \`copies\`).
+  - \`add_member(member)\`: đăng ký bạn đọc.
+  - \`available(isbn)\`: số bản còn lại trong kho.
+  - \`borrow(member_id, isbn, day)\`: báo \`ValueError\` nếu không tồn tại bạn đọc/sách, bạn đọc đang nợ phạt, hết sách, đang mượn đúng \`isbn\` đó, hoặc đã đạt \`limit\`.
+  - \`return_book(member_id, isbn, day)\`: trả sách (chưa mượn báo \`ValueError\`), tính phạt \`max(0, (day - borrow_day) - LOAN_DAYS) * FINE_PER_DAY\`, cộng vào nợ và trả về tiền phạt của lượt trả này.
+  - \`pay(member_id, amount)\`: trừ nợ phạt và trả về tiền thừa (nếu trả dư).
+  - \`fines_of(member_id)\`: số tiền phạt đang nợ.
+  - \`borrowed_by(member_id)\`: danh sách \`isbn\` đang mượn đã sắp xếp tăng dần.
+
+## Ví dụ chạy
+
+\`\`\`
+>>> lib = Library()
+>>> lib.add_book(Book('111', 'Dế Mèn', 2)); lib.add_member(Member('M1', 'An'))
+>>> lib.borrow('M1', '111', 1); lib.return_book('M1', '111', 16)
+5000
+>>> lib.pay('M1', 8000)
+3000
+\`\`\`
 
 Không được dùng import.`,
     starter: `FINE_PER_DAY = 5000
@@ -1194,6 +1997,86 @@ class Library:
     def borrowed_by(self, member_id):
         # TODO
         pass`,
+    solution: `FINE_PER_DAY = 5000
+LOAN_DAYS = 14
+MAX_LOANS = 3
+
+
+class Book:
+    def __init__(self, isbn, title, copies=1):
+        self.isbn = isbn
+        self.title = title
+        self.copies = copies
+
+
+class Member:
+    def __init__(self, member_id, name, limit=MAX_LOANS):
+        self.member_id = member_id
+        self.name = name
+        self.limit = limit
+
+
+class Library:
+    def __init__(self):
+        self.books = {}
+        self.members = {}
+        self.loans = {}
+        self.fines = {}
+
+    def add_book(self, book):
+        if book.isbn in self.books:
+            self.books[book.isbn].copies += book.copies
+        else:
+            self.books[book.isbn] = Book(book.isbn, book.title, book.copies)
+
+    def add_member(self, member):
+        self.members[member.member_id] = member
+        self.loans.setdefault(member.member_id, {})
+        self.fines.setdefault(member.member_id, 0)
+
+    def available(self, isbn):
+        return self.books[isbn].copies if isbn in self.books else 0
+
+    def borrow(self, member_id, isbn, day):
+        if member_id not in self.members or isbn not in self.books:
+            raise ValueError("Bạn đọc hoặc sách không tồn tại")
+        if self.fines[member_id] > 0:
+            raise ValueError("Đang có nợ phạt chưa thanh toán")
+        if self.books[isbn].copies <= 0:
+            raise ValueError("Sách đã hết bản")
+        if isbn in self.loans[member_id]:
+            raise ValueError("Đang mượn cuốn sách này rồi")
+        if len(self.loans[member_id]) >= self.members[member_id].limit:
+            raise ValueError("Đã đạt giới hạn mượn")
+        self.books[isbn].copies -= 1
+        self.loans[member_id][isbn] = day
+
+    def return_book(self, member_id, isbn, day):
+        if member_id not in self.members or isbn not in self.loans[member_id]:
+            raise ValueError("Không tìm thấy giao dịch mượn")
+        borrow_day = self.loans[member_id].pop(isbn)
+        self.books[isbn].copies += 1
+        overdue = max(0, (day - borrow_day) - LOAN_DAYS)
+        fine = overdue * FINE_PER_DAY
+        self.fines[member_id] += fine
+        return fine
+
+    def pay(self, member_id, amount):
+        if member_id not in self.members or amount < 0:
+            raise ValueError("Dữ liệu thanh toán không hợp lệ")
+        paid = min(amount, self.fines[member_id])
+        self.fines[member_id] -= paid
+        return amount - paid
+
+    def fines_of(self, member_id):
+        if member_id not in self.members:
+            raise ValueError("Bạn đọc không tồn tại")
+        return self.fines[member_id]
+
+    def borrowed_by(self, member_id):
+        if member_id not in self.members:
+            raise ValueError("Bạn đọc không tồn tại")
+        return sorted(self.loans[member_id].keys())`,
     allowed_imports: [],
     public_tests: [
       { name: "mượn rồi xem số bản còn", code: "(lambda lib: lib.add_book(Book('111', 'Dế Mèn', 2)) or lib.add_member(Member('M1', 'An')) or lib.borrow('M1', '111', 1) or lib.available('111'))(Library())", expected: "1" },
@@ -1220,12 +2103,25 @@ class Library:
 
 *Level 3 · 20 điểm · Nộp file \`solution.py\`*
 
+**Bối cảnh.** Bạn xây dựng bộ máy luật chơi (game engine) cho cờ caro 3×3 (Tic-Tac-Toe) hỗ trợ kiểm tra thắng/thua/hòa, đi lại nước vừa đánh (\`undo\`) và mô phỏng chuỗi nước đi.
+
 ## Yêu cầu
 
-- **Bước 1.** \`Board()\` là bàn 3×3 rỗng, \`X\` đi trước. \`current_player()\`.
-- **Bước 2.** \`move(r, c)\` đặt quân và đổi lượt (ngoài bàn, đã có quân, hoặc ván đã xong thì báo \`ValueError\`).
-- **Bước 3.** \`winner()\` (\`'X'\`, \`'O'\`, \`None\`), \`is_draw()\`, \`str(board)\` (ô trống là \`'.'\`), \`undo()\`.
-- **Bước 4.** Hàm ngoài lớp \`play(moves)\` trả về \`'X'\`, \`'O'\`, \`'draw'\` hoặc \`'ongoing'\`.
+- **Bước 1.** \`Board()\` là bàn 3×3 rỗng, \`X\` đi trước. \`current_player()\` trả về \`'X'\` hoặc \`'O'\`.
+- **Bước 2.** \`move(r, c)\` đặt quân tại hàng \`r\`, cột \`c\` (0..2) và đổi lượt. Nếu ngoài bàn, ô đã có quân, hoặc ván đã kết thúc thì báo \`ValueError\`.
+- **Bước 3.**
+  - \`winner()\`: trả về \`'X'\`, \`'O'\` hoặc \`None\`.
+  - \`is_draw()\`: trả về \`True\` nếu bàn đầy mà không có người thắng.
+  - \`str(board)\`: 3 dòng nối bằng \`"\\n"\`, ô trống là \`'.'\`.
+  - \`undo()\`: thu hồi nước đi gần nhất (không còn nước để thu hồi thì báo \`ValueError\`).
+- **Bước 4.** Hàm ngoài lớp \`play(moves)\` chạy lần lượt danh sách tọa độ \`(r, c)\` và trả về \`'X'\`, \`'O'\`, \`'draw'\` hoặc \`'ongoing'\`.
+
+## Ví dụ chạy
+
+\`\`\`
+>>> play([(0, 0), (0, 1), (1, 1), (0, 2), (2, 2)])
+'X'
+\`\`\`
 
 Không được dùng import.`,
     starter: `class Board:
@@ -1261,6 +2157,59 @@ Không được dùng import.`,
 def play(moves):
     # TODO
     pass`,
+    solution: `class Board:
+    def __init__(self):
+        self.grid = [['.' for _ in range(3)] for _ in range(3)]
+        self.history = []
+
+    def current_player(self):
+        return 'X' if len(self.history) % 2 == 0 else 'O'
+
+    def winner(self):
+        lines = []
+        for i in range(3):
+            lines.append(self.grid[i])
+            lines.append([self.grid[0][i], self.grid[1][i], self.grid[2][i]])
+        lines.append([self.grid[0][0], self.grid[1][1], self.grid[2][2]])
+        lines.append([self.grid[0][2], self.grid[1][1], self.grid[2][0]])
+        for line in lines:
+            if line[0] != '.' and line[0] == line[1] == line[2]:
+                return line[0]
+        return None
+
+    def is_draw(self):
+        return self.winner() is None and len(self.history) == 9
+
+    def move(self, r, c):
+        if not (0 <= r < 3 and 0 <= c < 3):
+            raise ValueError("Tọa độ ngoài bàn cờ")
+        if self.grid[r][c] != '.':
+            raise ValueError("Ô đã có quân")
+        if self.winner() is not None or self.is_draw():
+            raise ValueError("Ván đấu đã kết thúc")
+        self.grid[r][c] = self.current_player()
+        self.history.append((r, c))
+
+    def undo(self):
+        if not self.history:
+            raise ValueError("Không còn nước đi để hoàn tác")
+        r, c = self.history.pop()
+        self.grid[r][c] = '.'
+
+    def __str__(self):
+        return "\\n".join("".join(row) for row in self.grid)
+
+
+def play(moves):
+    b = Board()
+    for r, c in moves:
+        b.move(r, c)
+    w = b.winner()
+    if w is not None:
+        return w
+    if b.is_draw():
+        return 'draw'
+    return 'ongoing'`,
     allowed_imports: [],
     public_tests: [
       { name: "X thắng đường chéo", code: "play([(0, 0), (0, 1), (1, 1), (0, 2), (2, 2)])", expected: "'X'" },
@@ -1289,12 +2238,27 @@ def play(moves):
 
 *Level 3 · 20 điểm · Nộp file \`solution.py\`*
 
+**Bối cảnh.** Hệ thống thanh toán thương mại điện tử cần quản lý giỏ hàng theo mã sản phẩm (SKU), tự động chọn mã giảm giá có lợi nhất cho khách từ danh sách voucher và tự động tính lại tổng tiền khi khách thêm hoặc bớt hàng.
+
 ## Yêu cầu
 
-- **Bước 1.** \`Product(sku, name, price)\`: giá dương.
-- **Bước 2.** \`Cart\`: \`add(product, qty=1)\`, \`remove(sku, qty=None)\`, \`subtotal()\`, \`items()\`.
-- **Bước 3.** \`DiscountCode(code, min_subtotal=0)\`, \`PercentCode(code, percent, max_off=None, min_subtotal=0)\`, \`FixedCode(code, amount, min_subtotal=0)\`.
-- **Bước 4.** \`apply_codes(codes)\` chọn mã giảm nhiều nhất; \`total()\` tính lại theo giỏ hiện tại, không âm.
+- **Bước 1.** \`Product(sku, name, price)\`: giá phải dương, sai báo \`ValueError\`.
+- **Bước 2.** \`Cart\`:
+  - \`add(product, qty=1)\`: \`qty <= 0\` báo \`ValueError\`; trùng \`sku\` thì cộng dồn số lượng.
+  - \`remove(sku, qty=None)\`: không truyền \`qty\` thì xóa cả dòng; có \`qty\` thì giảm đi \`qty\` (về 0 thì xóa dòng, không hợp lệ báo \`ValueError\`).
+  - \`subtotal()\`: tổng tiền hàng trước giảm giá.
+  - \`items()\`: danh sách \`(sku, qty)\` sắp xếp theo \`sku\` tăng dần.
+- **Bước 3.** \`DiscountCode(code, min_subtotal=0)\`, \`PercentCode(code, percent, max_off=None, min_subtotal=0)\` (làm tròn xuống phần nguyên, có trần \`max_off\` nếu khác \`None\`), \`FixedCode(code, amount, min_subtotal=0)\`. Chưa đạt \`min_subtotal\` thì mức giảm bằng 0.
+- **Bước 4.** \`apply_codes(codes)\` chọn mã giảm nhiều tiền nhất và trả về tên \`code\` (không mã nào giảm được thì trả \`None\`); \`total()\` tính lại số tiền phải trả theo giỏ hiện tại (tối thiểu 0).
+
+## Ví dụ chạy
+
+\`\`\`
+>>> c = Cart()
+>>> c.add(Product('A1', 'Bút', 100_000), 2)
+>>> c.apply_codes([PercentCode('SALE20', 20, max_off=30_000)]), c.total()
+('SALE20', 170000)
+\`\`\`
 
 Không được dùng import.`,
     starter: `class Product:
@@ -1361,6 +2325,98 @@ class Cart:
     def total(self):
         # TODO
         pass`,
+    solution: `class Product:
+    def __init__(self, sku, name, price):
+        if price <= 0:
+            raise ValueError("Giá sản phẩm phải dương")
+        self.sku = sku
+        self.name = name
+        self.price = price
+
+
+class DiscountCode:
+    def __init__(self, code, min_subtotal=0):
+        self.code = code
+        self.min_subtotal = min_subtotal
+
+    def discount(self, subtotal):
+        return 0
+
+
+class PercentCode(DiscountCode):
+    def __init__(self, code, percent, max_off=None, min_subtotal=0):
+        super().__init__(code, min_subtotal)
+        self.percent = percent
+        self.max_off = max_off
+
+    def discount(self, subtotal):
+        if subtotal < self.min_subtotal:
+            return 0
+        off = int(subtotal * self.percent // 100)
+        if self.max_off is not None:
+            off = min(off, self.max_off)
+        return off
+
+
+class FixedCode(DiscountCode):
+    def __init__(self, code, amount, min_subtotal=0):
+        super().__init__(code, min_subtotal)
+        self.amount = amount
+
+    def discount(self, subtotal):
+        if subtotal < self.min_subtotal:
+            return 0
+        return self.amount
+
+
+class Cart:
+    def __init__(self):
+        self._items = {}
+        self._active_code = None
+
+    def add(self, product, qty=1):
+        if qty <= 0:
+            raise ValueError("Số lượng phải dương")
+        if product.sku in self._items:
+            self._items[product.sku][0] = product
+            self._items[product.sku][1] += qty
+        else:
+            self._items[product.sku] = [product, qty]
+
+    def remove(self, sku, qty=None):
+        if sku not in self._items:
+            raise ValueError("Sản phẩm không có trong giỏ")
+        if qty is None:
+            del self._items[sku]
+        else:
+            if qty <= 0 or qty > self._items[sku][1]:
+                raise ValueError("Số lượng cần xóa không hợp lệ")
+            self._items[sku][1] -= qty
+            if self._items[sku][1] == 0:
+                del self._items[sku]
+
+    def subtotal(self):
+        return sum(p.price * q for p, q in self._items.values())
+
+    def items(self):
+        return sorted((sku, q) for sku, (_, q) in self._items.items())
+
+    def apply_codes(self, codes):
+        sub = self.subtotal()
+        best_code = None
+        best_off = 0
+        for c in codes:
+            off = c.discount(sub)
+            if off > best_off:
+                best_off = off
+                best_code = c
+        self._active_code = best_code
+        return best_code.code if best_code else None
+
+    def total(self):
+        sub = self.subtotal()
+        off = self._active_code.discount(sub) if self._active_code else 0
+        return max(0, sub - off)`,
     allowed_imports: [],
     public_tests: [
       { name: "tổng tiền hàng", code: "(lambda c: (c.add(Product('A1', 'Bút', 10_000), 2) or c.add(Product('B2', 'Vở', 15_000)) or c.subtotal()))(Cart())", expected: "35000" },
@@ -1385,36 +2441,89 @@ class Cart:
   }
 ];
 
-const STORAGE_KEY = "oop_contest_practice_v1";
-let state = { currentId: PROBLEMS[0].id, drafts: {}, scores: {} };
+const STORAGE_KEY = "oop_practice_state_v2";
+const WIN_PREFIX = "OOP_PRACTICE_V2:";
+let state = { currentId: PROBLEMS[0].id, drafts: {}, scores: {}, darkMode: false, updatedAt: 0 };
 let pyodide = null;
 let saveTimer = null;
+let isHydrating = false;
+
+function readStorageCandidate(raw) {
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object" && parsed.drafts && parsed.scores) return parsed;
+  } catch (e) {}
+  return null;
+}
 
 function loadState() {
+  let lsData = null;
+  let winData = null;
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) state = { ...state, ...JSON.parse(raw) };
+    lsData = readStorageCandidate(localStorage.getItem(STORAGE_KEY));
   } catch (e) {}
+  try {
+    if (typeof window.name === "string" && window.name.startsWith(WIN_PREFIX)) {
+      winData = readStorageCandidate(window.name.slice(WIN_PREFIX.length));
+    }
+  } catch (e) {}
+
+  let chosen = lsData || winData;
+  if (lsData && winData) {
+    chosen = (winData.updatedAt || 0) > (lsData.updatedAt || 0) ? winData : lsData;
+  }
+  if (chosen) {
+    state = { ...state, ...chosen };
+  }
+  applyTheme();
 }
 
-function saveStateNow() {
+function persistState(showTimestamp) {
   if (saveTimer) clearTimeout(saveTimer);
-  const editor = document.getElementById("code-editor");
-  if (editor && state.currentId) state.drafts[state.currentId] = editor.value;
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  state.updatedAt = Date.now();
+  const serialized = JSON.stringify(state);
+  try { localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
+  try { window.name = WIN_PREFIX + serialized; } catch (e) {}
+  if (showTimestamp) {
     const now = new Date().toLocaleTimeString("vi-VN");
     document.getElementById("save-status").textContent = "✓ Đã lưu nháp lúc " + now;
-  } catch (e) {}
+  }
 }
 
-function scheduleSave() {
+function recordCurrentEditorDraft(showTimestamp) {
+  if (isHydrating) return;
+  const editor = document.getElementById("code-editor");
+  if (!editor || !state.currentId) return;
+  state.drafts[state.currentId] = editor.value;
+  persistState(showTimestamp);
+}
+
+function scheduleDraftSave() {
+  if (isHydrating) return;
   document.getElementById("save-status").textContent = "Đang lưu nháp...";
   if (saveTimer) clearTimeout(saveTimer);
-  saveTimer = setTimeout(saveStateNow, 300);
+  saveTimer = setTimeout(() => recordCurrentEditorDraft(true), 250);
 }
 
-window.addEventListener("beforeunload", saveStateNow);
+window.addEventListener("beforeunload", () => {
+  if (saveTimer) {
+    clearTimeout(saveTimer);
+    recordCurrentEditorDraft(false);
+  }
+});
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.darkMode ? "dark" : "light");
+  const btn = document.getElementById("btn-theme");
+  if (btn) btn.textContent = state.darkMode ? "☀️" : "🌙";
+}
+
+function toggleDarkMode() {
+  state.darkMode = !state.darkMode;
+  applyTheme();
+  persistState(false);
+}
 
 function renderMarkdown(md) {
   let html = md.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -1428,11 +2537,10 @@ function renderMarkdown(md) {
     const items = block.trim().split("\n").map(l => "<li>" + l.replace(/^- /, "") + "</li>").join("");
     return "<ul>" + items + "</ul>";
   });
+  const blockTags = ["<h1", "<h2", "<pre", "<ul"];
   return html.split("\n\n").map(c => {
     const trimmed = c.trim();
-    if (trimmed.startsWith("<h1") || trimmed.startsWith("<h2") || trimmed.startsWith("<pre") || trimmed.startsWith("<ul")) {
-      return trimmed;
-    }
+    if (blockTags.some(tag => trimmed.startsWith(tag))) return trimmed;
     return "<p>" + trimmed.replace(/\n/g, "<br>") + "</p>";
   }).join("");
 }
@@ -1443,11 +2551,16 @@ function updateLineNumbers() {
 }
 
 function renderSidebar() {
-  const sidebar = document.getElementById("sidebar");
+  const listEl = document.getElementById("sidebar-list");
+  const levelTitles = {
+    1: "LEVEL 1 · CƠ BẢN (10Đ)",
+    2: "LEVEL 2 · KẾ THỪA & ĐA HÌNH (15Đ)",
+    3: "LEVEL 3 · THIẾT KẾ HỆ THỐNG (20Đ)"
+  };
   let totalPts = 0, maxPts = 0, solvedCount = 0, html = "";
   [1, 2, 3].forEach(lvl => {
     const items = PROBLEMS.filter(p => p.level === lvl);
-    html += `<div class="level-group"><div class="level-header">Level ${lvl}</div>`;
+    html += `<div class="level-group"><div class="level-header">${levelTitles[lvl]}</div>`;
     items.forEach(p => {
       maxPts += p.points;
       const sc = state.scores[p.id] || 0;
@@ -1455,7 +2568,7 @@ function renderSidebar() {
       if (sc === p.points) solvedCount++;
       const dotClass = sc === p.points ? "done" : (sc > 0 ? "partial" : "");
       const dotText = sc === p.points ? "✓" : (sc > 0 ? "•" : "");
-      const ptsLabel = sc > 0 ? `${sc}/${p.points}` : `${p.points}đ`;
+      const ptsLabel = sc > 0 ? `${sc}/${p.points}` : `${p.points}`;
       html += `<div class="problem-item ${p.id === state.currentId ? "active" : ""}" onclick="selectProblem('${p.id}')">
         <span class="prob-name"><span class="status-dot ${dotClass}">${dotText}</span>${p.title}</span>
         <span class="prob-pts">${ptsLabel}</span>
@@ -1463,30 +2576,72 @@ function renderSidebar() {
     });
     html += "</div>";
   });
-  sidebar.innerHTML = html;
-  document.getElementById("total-score-badge").textContent = `Điểm: ${Math.round(totalPts * 10) / 10} / ${maxPts}`;
-  document.getElementById("solved-count-badge").textContent = `Hoàn thành: ${solvedCount} / ${PROBLEMS.length}`;
+  listEl.innerHTML = html;
+  document.getElementById("total-score-badge").textContent =
+    `Tổng điểm: ${Math.round(totalPts * 10) / 10} / ${maxPts} | ${solvedCount}/${PROBLEMS.length} bài`;
 }
 
 function selectProblem(id) {
-  saveStateNow();
+  if (!isHydrating && state.currentId && state.currentId !== id) {
+    recordCurrentEditorDraft(false);
+  }
+  isHydrating = true;
   state.currentId = id;
-  saveStateNow();
   const prob = PROBLEMS.find(p => p.id === id) || PROBLEMS[0];
+  state.currentId = prob.id;
+
+  const impLabel = prob.allowed_imports.length ? prob.allowed_imports.join(", ") : "không";
+  document.getElementById("statement-meta").innerHTML = `
+    <div class="meta-tags">
+      <span class="meta-chip">${prob.id}</span>
+      <span class="meta-chip">Level ${prob.level} · ${prob.points} điểm</span>
+    </div>
+    <span class="meta-chip">import: ${impLabel}</span>
+  `;
   document.getElementById("statement-pane").innerHTML = renderMarkdown(prob.statement_md);
+
   const editor = document.getElementById("code-editor");
-  editor.value = state.drafts[prob.id] !== undefined ? state.drafts[prob.id] : prob.starter;
+  const hasSavedDraft = Object.prototype.hasOwnProperty.call(state.drafts, prob.id);
+  editor.value = hasSavedDraft ? state.drafts[prob.id] : prob.starter;
+  document.getElementById("save-status").textContent = hasSavedDraft ? "Đã khôi phục nháp" : "Code khởi đầu";
+
   updateLineNumbers();
   renderSidebar();
+  isHydrating = false;
+  persistState(false);
 }
 
 function resetStarter() {
   const prob = PROBLEMS.find(p => p.id === state.currentId);
   if (!prob) return;
-  if (confirm("Khôi phục code về khung ban đầu?")) {
+  if (confirm("Khôi phục code bài hiện tại về khung ban đầu?")) {
+    isHydrating = true;
     document.getElementById("code-editor").value = prob.starter;
+    delete state.drafts[prob.id];
     updateLineNumbers();
-    saveStateNow();
+    isHydrating = false;
+    persistState(false);
+    document.getElementById("save-status").textContent = "Đã về code khởi đầu";
+  }
+}
+
+function loadSampleSolution() {
+  const prob = PROBLEMS.find(p => p.id === state.currentId);
+  if (!prob) return;
+  if (confirm("Nạp lời giải mẫu vào khung soạn thảo? Code hiện tại của bài này sẽ được thay thế.")) {
+    document.getElementById("code-editor").value = prob.solution;
+    updateLineNumbers();
+    recordCurrentEditorDraft(true);
+  }
+}
+
+function resetAllProgress() {
+  if (confirm("Xóa toàn bộ điểm số và code nháp của cả 13 bài?")) {
+    state = { currentId: PROBLEMS[0].id, drafts: {}, scores: {}, darkMode: state.darkMode, updatedAt: Date.now() };
+    persistState(false);
+    selectProblem(PROBLEMS[0].id);
+    document.getElementById("results-pane").innerHTML =
+      `<div style="color: var(--muted); font-size: 13px;">Đã đặt lại toàn bộ tiến độ về 0.</div>`;
   }
 }
 
@@ -1507,6 +2662,7 @@ async function initPyodideEngine() {
     await pyodide.runPythonAsync(`
 import ast, hashlib, json
 FORBIDDEN_NAMES = {"math", "random", "input", "open", "eval", "exec", "__import__", "importlib"}
+
 def raises(exc, fn):
     try:
         fn()
@@ -1553,9 +2709,25 @@ def grade_submission(user_code, problem_json_str):
             else:
                 digest = hashlib.sha256((prob["id"] + "|" + rep).encode("utf-8")).hexdigest()
                 passed = (digest == t["sha256"])
-            results.append({"name": t["name"], "public": t["public"], "code": t["code"], "expected": t.get("expected", ""), "actual": rep, "passed": passed, "error": None})
+            results.append({
+                "name": t["name"],
+                "public": t["public"],
+                "code": t["code"],
+                "expected": t.get("expected", ""),
+                "actual": rep,
+                "passed": passed,
+                "error": None
+            })
         except Exception as e:
-            results.append({"name": t["name"], "public": t["public"], "code": t["code"], "expected": t.get("expected", ""), "actual": None, "passed": False, "error": f"{type(e).__name__}: {e}"})
+            results.append({
+                "name": t["name"],
+                "public": t["public"],
+                "code": t["code"],
+                "expected": t.get("expected", ""),
+                "actual": None,
+                "passed": False,
+                "error": f"{type(e).__name__}: {e}"
+            })
     return json.dumps({"results": results})
     `);
     const statusEl = document.getElementById("py-status");
@@ -1563,6 +2735,7 @@ def grade_submission(user_code, problem_json_str):
     statusEl.classList.add("ready");
     document.getElementById("btn-run").disabled = false;
     document.getElementById("btn-submit").disabled = false;
+    document.getElementById("btn-self-check").disabled = false;
   } catch (err) {
     document.getElementById("py-status").textContent = "Lỗi tải Pyodide";
   }
@@ -1570,7 +2743,7 @@ def grade_submission(user_code, problem_json_str):
 
 async function evaluateCode(includeHidden) {
   if (!pyodide) return;
-  saveStateNow();
+  recordCurrentEditorDraft(true);
   const prob = PROBLEMS.find(p => p.id === state.currentId);
   const userCode = document.getElementById("code-editor").value;
   const resultsPane = document.getElementById("results-pane");
@@ -1592,7 +2765,7 @@ async function evaluateCode(includeHidden) {
   if (includeHidden) {
     const earned = Math.round((passedCount / res.length) * prob.points * 10) / 10;
     if (earned > (state.scores[prob.id] || 0)) state.scores[prob.id] = earned;
-    saveStateNow();
+    persistState(false);
     renderSidebar();
     scoreNote = ` · Điểm: ${earned}/${prob.points} (Tốt nhất: ${state.scores[prob.id]}/${prob.points})`;
   }
@@ -1611,8 +2784,39 @@ async function evaluateCode(includeHidden) {
   resultsPane.innerHTML = html;
 }
 
+async function runSelfCheck() {
+  if (!pyodide) return;
+  const resultsPane = document.getElementById("results-pane");
+  resultsPane.innerHTML = `<div style="color:var(--muted); font-size:13px;">⏳ Đang tự kiểm tra toàn bộ 13 bộ đề...</div>`;
+  let perfectProblems = 0;
+  let cardsHtml = "";
+  for (const prob of PROBLEMS) {
+    const tests = [
+      ...prob.public_tests.map(t => ({ ...t, public: true })),
+      ...prob.hidden_tests.map(t => ({ ...t, public: false }))
+    ];
+    pyodide.globals.set("_u_code", prob.solution);
+    pyodide.globals.set("_p_json", JSON.stringify({ id: prob.id, allowed_imports: prob.allowed_imports, tests }));
+    const data = JSON.parse(await pyodide.runPythonAsync("grade_submission(_u_code, _p_json)"));
+    const res = data.results || [];
+    const ok = res.filter(r => r.passed).length;
+    const allOk = !data.compile_error && ok === tests.length;
+    if (allOk) perfectProblems++;
+    cardsHtml += `<div class="test-card ${allOk ? "pass" : "fail"}">
+      <div class="test-title">${allOk ? "✅" : "❌"} ${prob.id} (${prob.title}): Đạt ${ok}/${tests.length} test</div>
+    </div>`;
+  }
+  const pct = Math.round((perfectProblems / PROBLEMS.length) * 100);
+  resultsPane.innerHTML = `
+    <div class="summary-banner ${perfectProblems === PROBLEMS.length ? "summary-pass" : "summary-fail"}">
+      Tự kiểm tra hệ thống: ${perfectProblems}/${PROBLEMS.length} bài chuẩn xác ${pct}%
+    </div>
+    ${cardsHtml}
+  `;
+}
+
 function exportProgress() {
-  saveStateNow();
+  recordCurrentEditorDraft(true);
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
   a.download = "oop_progress.json";
@@ -1625,33 +2829,49 @@ function importProgress(event) {
   const reader = new FileReader();
   reader.onload = (e) => {
     try {
-      state = { ...state, ...JSON.parse(e.target.result) };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const imported = JSON.parse(e.target.result);
+      if (!imported || typeof imported !== "object") throw new Error();
+      state = { ...state, ...imported };
+      applyTheme();
+      persistState(false);
       selectProblem(state.currentId || PROBLEMS[0].id);
       alert("Đã khôi phục tiến độ thành công!");
-    } catch (err) { alert("File không hợp lệ."); }
+    } catch (err) {
+      alert("File tiến độ không hợp lệ.");
+    }
   };
   reader.readAsText(file);
   event.target.value = "";
 }
 
 const editorEl = document.getElementById("code-editor");
-editorEl.addEventListener("input", () => { updateLineNumbers(); scheduleSave(); });
-editorEl.addEventListener("scroll", () => { document.getElementById("line-numbers").scrollTop = editorEl.scrollTop; });
+editorEl.addEventListener("input", () => {
+  updateLineNumbers();
+  scheduleDraftSave();
+});
+editorEl.addEventListener("scroll", () => {
+  document.getElementById("line-numbers").scrollTop = editorEl.scrollTop;
+});
 editorEl.addEventListener("keydown", (e) => {
-  if (e.ctrlKey && e.key === "Enter") { e.preventDefault(); evaluateCode(e.shiftKey); return; }
+  if (e.ctrlKey && e.key === "Enter") {
+    e.preventDefault();
+    evaluateCode(e.shiftKey);
+    return;
+  }
   if (e.key === "Tab") {
     e.preventDefault();
-    const s = editorEl.selectionStart, end = editorEl.selectionEnd;
+    const s = editorEl.selectionStart;
+    const end = editorEl.selectionEnd;
     editorEl.value = editorEl.value.substring(0, s) + "    " + editorEl.value.substring(end);
     editorEl.selectionStart = editorEl.selectionEnd = s + 4;
-    updateLineNumbers(); scheduleSave();
+    updateLineNumbers();
+    scheduleDraftSave();
   }
 });
 
 loadState();
 selectProblem(state.currentId);
-setTimeout(initPyodideEngine, 200);
+setTimeout(initPyodideEngine, 150);
 </script>
 </body>
 </html>
