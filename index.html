@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện tập Python Hướng đối tượng (OOP)</title>
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+  <style>
+    :root {
+      --primary: #1a6ed8;
+      --primary-dark: #1456ab;
+      --bg: #f3f5f8;
+      --panel: #ffffff;
+      --border: #dfe3ea;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --success: #16a34a;
+      --success-bg: #ecfdf5;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warn: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    /* Top Navbar */
+    .navbar {
+      height: 52px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      flex-shrink: 0;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+    .nav-left { display: flex; align-items: center; gap: 14px; }
+    .nav-title { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+    .badge-pill {
+      background: rgba(255,255,255,0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .nav-btn {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.28); }
+
+    /* Main 3-pane layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 250px 1fr 1.15fr;
+      flex: 1;
+      min-height: 0;
+      background: var(--border);
+      gap: 1px;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      background: var(--panel);
+      overflow-y: auto;
+      padding: 14px 10px;
+    }
+    .level-group { margin-bottom: 16px; }
+    .level-header {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding: 0 10px 6px;
+    }
+    .problem-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13.5px;
+      margin-bottom: 3px;
+      transition: background 0.12s;
+    }
+    .problem-item:hover { background: #f1f5f9; }
+    .problem-item.active {
+      background: #e0edff;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+    .prob-name { display: flex; align-items: center; gap: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .status-dot {
+      width: 16px; height: 16px; border-radius: 4px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; flex-shrink: 0;
+      border: 1.5px solid #cbd5e1; color: transparent;
+    }
+    .status-dot.done { background: var(--success); border-color: var(--success); color: #fff; }
+    .status-dot.partial { background: #fef3c7; border-color: var(--warn); color: var(--warn); }
+    .prob-pts { font-size: 12px; color: var(--muted); font-weight: 500; flex-shrink: 0; }
+
+    /* Middle Statement Pane */
+    .statement-pane {
+      background: var(--panel);
+      overflow-y: auto;
+      padding: 22px 26px;
+      line-height: 1.62;
+      font-size: 14.5px;
+    }
+    .statement-pane h1 { font-size: 21px; margin-bottom: 6px; color: #111827; }
+    .statement-pane h2 { font-size: 16.5px; margin: 18px 0 8px; color: #111827; border-bottom: 1px solid #eef0f4; padding-bottom: 4px; }
+    .statement-pane p { margin-bottom: 10px; }
+    .statement-pane ul { margin: 6px 0 12px 22px; }
+    .statement-pane li { margin-bottom: 5px; }
+    .statement-pane code {
+      background: #f1f5f9;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-family: "Fira Code", Consolas, Monaco, monospace;
+      font-size: 13px;
+      color: #0f172a;
+    }
+    .statement-pane pre {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      margin: 10px 0 14px;
+    }
+    .statement-pane pre code { background: none; padding: 0; font-size: 13px; }
+    .statement-pane table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 13.5px;
+    }
+    .statement-pane th, .statement-pane td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      text-align: left;
+    }
+    .statement-pane th { background: #f8fafc; font-weight: 600; }
+
+    /* Right Editor & Results Pane */
+    .editor-pane {
+      background: var(--panel);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .editor-toolbar {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fafbfc;
+      flex-wrap: wrap;
+    }
+    .btn-group { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      border: none;
+      border-radius: 6px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: opacity 0.15s, transform 0.05s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-run { background: var(--primary); color: #fff; }
+    .btn-submit { background: #ea580c; color: #fff; }
+    .btn-reset { background: #e5e7eb; color: #374151; }
+    .save-status { font-size: 12px; color: var(--muted); }
+    .py-status { font-size: 12px; font-weight: 600; color: var(--warn); }
+    .py-status.ready { color: var(--success); }
+
+    .code-wrapper {
+      position: relative;
+      flex: 1.25;
+      display: flex;
+      min-height: 180px;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+    }
+    .line-numbers {
+      width: 44px;
+      padding: 12px 8px 12px 0;
+      text-align: right;
+      background: #f8fafc;
+      color: #94a3b8;
+      font-family: "Fira Code", Consolas, Monaco, monospace;
+      font-size: 13.5px;
+      line-height: 1.5;
+      user-select: none;
+      overflow: hidden;
+      border-right: 1px solid #eef0f4;
+    }
+    textarea#code-editor {
+      flex: 1;
+      border: none;
+      outline: none;
+      resize: none;
+      padding: 12px 14px;
+      font-family: "Fira Code", Consolas, Monaco, monospace;
+      font-size: 13.5px;
+      line-height: 1.5;
+      tab-size: 4;
+      color: #111827;
+      white-space: pre;
+      overflow: auto;
+    }
+
+    /* Test Output Panel */
+    .results-pane {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      background: #f8fafc;
+    }
+    .summary-banner {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .summary-pass { background: var(--success-bg); color: var(--success); border: 1px solid #bbf7d0; }
+    .summary-fail { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+    .test-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .test-card.pass { border-left-color: var(--success); }
+    .test-card.fail { border-left-color: var(--danger); }
+    .test-title { font-weight: 600; margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .test-detail { font-family: Consolas, monospace; font-size: 12px; color: #4b5563; white-space: pre-wrap; word-break: break-word; }
+
+    @media (max-width: 960px) {
+      body { height: auto; overflow: auto; }
+      .workspace { grid-template-columns: 1fr; }
+      .code-wrapper { min-height: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="nav-title">🐍 Luyện tập Python Hướng đối tượng</div>
+      <span class="badge-pill" id="total-score-badge">Điểm: 0 / 190</span>
+      <span class="badge-pill" id="solved-count-badge">Hoàn thành: 0 / 13</span>
+    </div>
+    <div class="nav-right">
+      <button class="nav-btn" onclick="exportProgress()" title="Tải bản sao lưu code và điểm ra file JSON">⬇ Xuất tiến độ</button>
+      <button class="nav-btn" onclick="document.getElementById('import-file').click()" title="Khôi phục tiến độ từ file JSON">⬆ Nhập tiến độ</button>
+      <input type="file" id="import-file" accept=".json" style="display:none" onchange="importProgress(event)" />
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <section class="statement-pane" id="statement-pane"></section>
+
+    <section class="editor-pane">
+      <div class="editor-toolbar">
+        <div class="btn-group">
+          <button class="btn btn-run" id="btn-run" onclick="evaluateCode(false)" disabled>▶ Chạy thử</button>
+          <button class="btn btn-submit" id="btn-submit" onclick="evaluateCode(true)" disabled>🚀 Nộp bài</button>
+          <button class="btn btn-reset" onclick="resetStarter()">Khôi phục code</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span class="save-status" id="save-status">Tự động lưu nháp</span>
+          <span class="py-status" id="py-status">⏳ Đang tải Python...</span>
+        </div>
+      </div>
+
+      <div class="code-wrapper">
+        <div class="line-numbers" id="line-numbers">1</div>
+        <textarea id="code-editor" spellcheck="false" placeholder="Nhập lời giải Python của bạn tại đây..."></textarea>
+      </div>
+
+      <div class="results-pane" id="results-pane">
+        <div style="color: var(--muted); font-size: 13px;">
+          Bấm <b>Chạy thử</b> (<code>Ctrl+Enter</code>) để kiểm tra các test công khai, hoặc <b>Nộp bài</b> (<code>Ctrl+Shift+Enter</code>) để chấm toàn bộ test công khai và test ẩn. Code của bạn tự động lưu sau mỗi lần gõ.
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+const PROBLEMS = [
+  {
+    "id": "L1_01_fraction", "level": 1, "points": 10, "title": "Phân số",
+    "statement_md": "# L1_01 — Phân số\n\n*Level 1 · 10 điểm · Nộp file `solution.py`*\n\n**Bối cảnh.** Cô Lan đang làm bảng định lượng cho lớp nấu ăn và phải cộng, trừ, nhân những phân số như 1/2 + 1/6 mà không muốn rút gọn bằng tay từng phép. Bạn viết lớp `Fraction` để máy làm việc đó.\n\n## Yêu cầu\n\n**Bước 1.** Viết `Fraction(num, den)`. Phân số được rút gọn ngay khi tạo, bằng hàm `gcd` tự viết theo thuật toán Euclid. Mẫu luôn dương: dấu âm được đưa lên tử. Nếu `den == 0` thì `raise ValueError`. Hai thuộc tính `num` và `den` là giá trị sau khi chuẩn hóa.\n\n**Bước 2.** `str(f)` trả về `\"a/b\"`. Nếu mẫu là 1 thì chỉ trả `\"a\"`. Ví dụ `Fraction(0, 5)` in ra `\"0\"`.\n\n**Bước 3.** Các phép `+`, `-`, `*` trả về một `Fraction` mới, đã rút gọn.\n\n**Bước 4.** `==` so sánh hai phân số bằng nhau, ví dụ `Fraction(2, 4) == Fraction(1, 2)` cho `True`. `<` so sánh nhỏ hơn, để `sorted()` dùng được.\n\n## Ví dụ chạy\n\n```\n>>> str(Fraction(1, 2) + Fraction(1, 6))\n'2/3'\n>>> str(Fraction(6, 4))\n'3/2'\n>>> str(Fraction(2, 3) * Fraction(3, 4))\n'1/2'\n>>> Fraction(1, 0)\nValueError\n```\n\n**Gợi ý.** Tính tử và mẫu mới trước, rồi chia cả hai cho ước chung lớn nhất. Xử lý dấu trước khi rút gọn.\n\nKhông được dùng import.\n",
+    "starter": "def gcd(a, b):\n    \"\"\"Tính ước chung lớn nhất bằng thuật toán Euclid.\"\"\"\n    # TODO\n    pass\n\n\nclass Fraction:\n    def __init__(self, num, den):\n        \"\"\"Khởi tạo phân số: rút gọn, đưa dấu lên tử, mẫu 0 thì báo lỗi.\"\"\"\n        # TODO\n        pass\n\n    def __str__(self):\n        \"\"\"Trả về 'a/b', hoặc 'a' nếu mẫu là 1.\"\"\"\n        # TODO\n        pass\n\n    def __add__(self, other):\n        \"\"\"Cộng hai phân số, trả về phân số mới đã rút gọn.\"\"\"\n        # TODO\n        pass\n\n    def __sub__(self, other):\n        \"\"\"Trừ hai phân số, trả về phân số mới đã rút gọn.\"\"\"\n        # TODO\n        pass\n\n    def __mul__(self, other):\n        \"\"\"Nhân hai phân số, trả về phân số mới đã rút gọn.\"\"\"\n        # TODO\n        pass\n\n    def __eq__(self, other):\n        \"\"\"Hai phân số bằng nhau khi giá trị bằng nhau.\"\"\"\n        # TODO\n        pass\n\n    def __lt__(self, other):\n        \"\"\"So sánh nhỏ hơn, để sorted() dùng được.\"\"\"\n        # TODO\n        pass\n",
+    "allowed_imports": [],
+    "public_tests": [
+      { "name": "cộng hai phân số", "code": "str(Fraction(1, 2) + Fraction(1, 6))", "expected": "'2/3'" },
+      { "name": "rút gọn khi tạo", "code": "str(Fraction(6, 4))", "expected": "'3/2'" },
+      { "name": "nhân hai phân số", "code": "str(Fraction(2, 3) * Fraction(3, 4))", "expected": "'1/2'" },
+      { "name": "mẫu bằng 0 báo lỗi", "code": "raises(ValueError, lambda: Fraction(1, 0))", "expected": "'raised ValueError'" }
+    ],
+    "hidden_tests": [
+      { "name": "mẫu âm được chuyển lên tử", "code": "str(Fraction(1, -2))", "sha256": "7d9a8b81a96695cae795463d8831a5abd47ae15c7d9bc78e6b14f9d988e6552e" },
+      { "name": "cả tử và mẫu âm", "code": "str(Fraction(-2, -4))", "sha256": "2bf1a80a0952e10dd00a33bf6e30dfdfb17617560fc61f96f1c0b2c41f7c3c12" },
+      { "name": "tử bằng 0", "code": "(str(Fraction(0, 5)), str(Fraction(0, -7)))", "sha256": "25970441ab14c1cd0455f83595fd8d0ad9a4620b99f7e291565c9a46a8ba5639" },
+      { "name": "trừ và rút gọn", "code": "str(Fraction(1, 2) - Fraction(1, 3))", "sha256": "d8dcb75bbd6680f8ad651467283d22fcef37b36648246c3a5ee2aafbb9d69ef8" },
+      { "name": "bằng nhau sau khi rút gọn", "code": "(Fraction(2, 4) == Fraction(1, 2), Fraction(1, 3) == Fraction(1, 2))", "sha256": "218e0e0a2cfab87c920b624448dbc23bb7a3d3554c3935e9cd3e3688cc5b12ec" },
+      { "name": "so sánh nhỏ hơn", "code": "(Fraction(1, 3) < Fraction(1, 2), Fraction(1, 2) < Fraction(1, 3))", "sha256": "218e0e0a2cfab87c920b624448dbc23bb7a3d3554c3935e9cd3e3688cc5b12ec" },
+      { "name": "sắp xếp danh sách phân số", "code": "[str(f) for f in sorted([Fraction(1, 2), Fraction(-1, 3), Fraction(2, 5), Fraction(3, 1)])]", "sha256": "3cd9ee44f02eda6ec4d53bddb1232c5e3d87fc41425309b3bc8ff94f61ff209b" },
+      { "name": "tổng bằng 0", "code": "str(Fraction(-3, 4) + Fraction(3, 4))", "sha256": "8850192657c6daa9fd0c7b28d1197482d8699932fdb4d30f8d05b8478dd50d52" },
+      { "name": "tử và mẫu đều bằng 0 báo lỗi", "code": "raises(ValueError, lambda: Fraction(0, 0))", "sha256": "50ef8d519955b318edcfec8d45bf7b3ac6cd519a49575ab1d16ac9d45eee3d32" },
+      { "name": "nhân hai số âm", "code": "str(Fraction(-2, 3) * Fraction(-3, 4))", "sha256": "2bf1a80a0952e10dd00a33bf6e30dfdfb17617560fc61f96f1c0b2c41f7c3c12" }
+    ]
+  },
+  {
+    "id": "L1_02_time", "level": 1, "points": 10, "title": "Đồng hồ",
+    "statement_md": "# L1_02 — Đồng hồ\n\n*Level 1 · 10 điểm · Nộp file `solution.py`*\n\n**Bối cảnh.** Đồng hồ báo thức của nhà bếp chạy theo kiểu 24 giờ và hay bị lệch khi cộng thêm thời gian nấu. Bạn viết lớp `Time` để lo chuyện quay vòng qua nửa đêm, kể cả khi thời gian cộng vào rất lớn.\n\n## Yêu cầu\n\n**Bước 1.** Viết `Time(h, m, s)` với `0 ≤ h < 24`, `0 ≤ m < 60`, `0 ≤ s < 60`. Giá trị nằm ngoài miền này thì `raise ValueError`.\n\n**Bước 2.** `str(t)` trả về dạng `\"HH:MM:SS\"`, luôn đủ 2 chữ số, ví dụ `\"07:05:09\"`.\n\n**Bước 3.** `to_seconds()` trả về số giây tính từ 00:00:00.\n\n**Bước 4.** `add_seconds(n)` trả về một `Time` mới cộng thêm `n` giây. `n` có thể âm hoặc lớn đến vài ngày, và kết quả luôn quay vòng trong một ngày.\n\n**Bước 5.** `t + n` với `n` là số nguyên cho cùng kết quả như `add_seconds(n)`. `t1 - t2` trả về số giây chênh lệch, có thể âm.\n\n**Bước 6.** `==` và `<` so sánh hai thời điểm, để `sorted()` dùng được.\n\n## Ví dụ chạy\n\n```\n>>> str(Time(10, 0, 0).add_seconds(3600))\n'11:00:00'\n>>> Time(1, 1, 1).to_seconds()\n3661\n>>> Time(24, 0, 0)\nValueError\n```\n\n**Gợi ý.** Đổi mọi thời điểm về số giây trong ngày rồi làm việc trên số đó. Nhớ rằng phép chia lấy dư của số âm trong Python vẫn cho kết quả không âm.\n\nKhông được dùng import.\n",
+    "starter": "class Time:\n    def __init__(self, h, m, s):\n        \"\"\"Lưu giờ, phút, giây; sai miền giá trị thì báo lỗi.\"\"\"\n        # TODO\n        pass\n\n    def __str__(self):\n        \"\"\"Trả về 'HH:MM:SS' với đủ 2 chữ số.\"\"\"\n        # TODO\n        pass\n\n    def to_seconds(self):\n        \"\"\"Số giây tính từ 00:00:00.\"\"\"\n        # TODO\n        pass\n\n    def add_seconds(self, n):\n        \"\"\"Trả về Time mới sau khi cộng n giây, quay vòng qua nửa đêm.\"\"\"\n        # TODO\n        pass\n\n    def __add__(self, n):\n        \"\"\"Cộng n giây, giống add_seconds.\"\"\"\n        # TODO\n        pass\n\n    def __sub__(self, other):\n        \"\"\"Số giây chênh lệch self - other (có thể âm).\"\"\"\n        # TODO\n        pass\n\n    def __eq__(self, other):\n        \"\"\"Hai thời điểm bằng nhau khi cùng số giây.\"\"\"\n        # TODO\n        pass\n\n    def __lt__(self, other):\n        \"\"\"So sánh nhỏ hơn theo thời điểm.\"\"\"\n        # TODO\n        pass\n",
+    "allowed_imports": [],
+    "public_tests": [
+      { "name": "in giờ có số 0 đầu", "code": "str(Time(7, 5, 9))", "expected": "'07:05:09'" },
+      { "name": "cộng giây thường", "code": "str(Time(10, 0, 0).add_seconds(3600))", "expected": "'11:00:00'" },
+      { "name": "đổi sang số giây", "code": "Time(1, 1, 1).to_seconds()", "expected": "3661" },
+      { "name": "giờ 24 báo lỗi", "code": "raises(ValueError, lambda: Time(24, 0, 0))", "expected": "'raised ValueError'" }
+    ],
+    "hidden_tests": [
+      { "name": "23:59:59 cộng 1 quay về 00:00:00", "code": "str(Time(23, 59, 59) + 1)", "sha256": "b41e86e73d935ef905a1bb5ece77904b9b3e62d3a92ae071f4254f4d935c2a38" },
+      { "name": "cộng số âm", "code": "str(Time(0, 0, 0) + (-1))", "sha256": "7f31b6230785e628d47578080ff59f7a3bf5903a8c9b3026b0064fe4c7a75ec9" },
+      { "name": "cộng 3 ngày và 5 giây", "code": "str(Time(12, 30, 0).add_seconds(3 * 86400 + 5))", "sha256": "ccb8454286b669fc6e5bc73d8ae0a54b79d23673ddd24e6b4db271e5b349cf8e" },
+      { "name": "cộng số giây rất lớn", "code": "str(Time(0, 0, 0).add_seconds(86400 * 1000 + 61))", "sha256": "c8b82456ce73ae6c9af1e1e021f828794298eedbe981960c59634a1dd38b5b25" },
+      { "name": "phút 60 báo lỗi", "code": "raises(ValueError, lambda: Time(1, 60, 0))", "sha256": "ab709a7b3230ddfe0b85ff4d708b0e8b847052a3946e9dee39d8d7b8e63f8bfc" },
+      { "name": "giây 60 báo lỗi", "code": "raises(ValueError, lambda: Time(1, 0, 60))", "sha256": "ab709a7b3230ddfe0b85ff4d708b0e8b847052a3946e9dee39d8d7b8e63f8bfc" },
+      { "name": "giờ âm báo lỗi", "code": "raises(ValueError, lambda: Time(-1, 0, 0))", "sha256": "ab709a7b3230ddfe0b85ff4d708b0e8b847052a3946e9dee39d8d7b8e63f8bfc" },
+      { "name": "hiệu hai thời điểm âm", "code": "Time(1, 0, 0) - Time(2, 0, 0)", "sha256": "4ad6f417d858a8c6768828391495b09326b0b46b149d4097844df64ca78ad6a1" },
+      { "name": "hiệu hai thời điểm dương", "code": "Time(2, 30, 0) - Time(1, 0, 15)", "sha256": "15276303cef49157a0c5b2d27c5cb315b13d5c4e15e44e32cb5ca24c2f2074ea" },
+      { "name": "so sánh và bằng nhau", "code": "(Time(8, 0, 0) < Time(9, 0, 0), Time(8, 0, 0) == Time(8,
